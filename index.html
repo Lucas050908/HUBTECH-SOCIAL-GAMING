@@ -108,27 +108,6 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 @media(max-width:360px){.top .logo span{display:none}}
 </style>
 
-<style>
-/* Small animated gallery mascot, on its own track above navigation. */
-#gg-dog-track{--dog-width:78px;display:flex;align-items:center;gap:8px;height:53px;margin:0 auto;border-bottom:1px solid var(--line);max-width:1240px;overflow:hidden}
-#gg-dog-lane{height:100%;position:relative;flex:1;overflow:hidden;pointer-events:none}
-#gg-top-dog{position:absolute;bottom:1px;left:0;width:var(--dog-width);height:auto;animation:gg-dog-cross 18s linear infinite;will-change:left}
-#gg-top-dog svg{width:100%;height:auto;display:block;animation:gg-dog-turn 18s steps(1,end) infinite;overflow:visible}
-#gg-top-dog .gg-dog-body{animation:gg-dog-bob .28s ease-in-out infinite alternate}
-#gg-top-dog .gg-dog-leg{transform-box:fill-box;transform-origin:50% 10%;animation:gg-dog-step .28s ease-in-out infinite alternate}
-#gg-top-dog .gg-dog-front-near,#gg-top-dog .gg-dog-back-far{animation-direction:alternate-reverse}
-#gg-top-dog .gg-dog-tail{transform-box:fill-box;transform-origin:90% 90%;animation:gg-dog-wag .35s ease-in-out infinite alternate}
-@keyframes gg-dog-cross{0%,100%{left:0}50%{left:calc(100% - var(--dog-width))}}
-@keyframes gg-dog-turn{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(1)}}
-@keyframes gg-dog-step{from{transform:rotate(-23deg)}to{transform:rotate(23deg)}}
-@keyframes gg-dog-bob{from{transform:translateY(-1px)}to{transform:translateY(1.3px)}}
-@keyframes gg-dog-wag{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
-#gg-dog-track.gg-paused #gg-top-dog,#gg-dog-track.gg-paused #gg-top-dog *{animation-play-state:paused!important}
-#gg-dog-pause{flex:none;display:grid;place-items:center;width:34px;height:34px;border:0;background:transparent;color:var(--soft);border-radius:50%;font-size:15px}
-#gg-dog-pause:hover{background:var(--wall);color:var(--ink)}
-@media(max-width:720px){#gg-dog-track{--dog-width:61px;height:42px}#gg-top-dog,#gg-top-dog svg{animation-duration:12s}}
-@media(prefers-reduced-motion:reduce){#gg-dog-track{display:none!important}}
-</style>
 </head>
 <body>
 
@@ -141,30 +120,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 @media(max-width:720px){html{scroll-padding-top:116px}.top .in{flex-wrap:wrap;gap:0 14px;padding-top:8px}.top nav{order:3;width:100%;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top nav a{padding:10px 0;flex:none}}
 @media(max-width:480px){.top .in:has(#aabn-konto:not([hidden])) .logo span{display:none}}
 </style>
-<header class="top"><div id="gg-dog-track"><div id="gg-dog-lane" aria-hidden="true"><div id="gg-top-dog"><svg viewBox="0 0 124 78" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-<defs><linearGradient id="gg-dog-fur" x1="0" x2="0.8" y1="0" y2="1"><stop stop-color="#b58c69"/><stop offset="1" stop-color="#806044"/></linearGradient><linearGradient id="gg-dog-ear" x1="0" x2="1"><stop stop-color="#3d2c25"/><stop offset=".58" stop-color="#76553d"/><stop offset="1" stop-color="#ad8b70"/></linearGradient></defs>
-<ellipse cx="62" cy="73" rx="38" ry="3" fill="#352019" opacity=".14"/>
-<g class="gg-dog-body">
-<g class="gg-dog-tail"><path d="M37 39C22 42 17 26 25 17 13 14 5 25 10 36 15 49 24 51 35 49Z" fill="#8c694d"/><path d="M27 41C18 40 14 33 16 26 11 32 15 43 23 46L35 47Z" fill="#fff5e7"/></g>
-<g fill="#b9a18b" stroke="#75543e" stroke-width=".6"><g class="gg-dog-leg gg-dog-back-far"><path d="M35 48Q40 48 41 54L39 66 44 69Q45 73 38 73H30L30 67 31 54Z"/></g><g class="gg-dog-leg gg-dog-front-far"><path d="M77 48Q83 48 84 54L82 66 87 69Q88 73 81 73H73L74 66 74 53Z"/></g></g>
-<path d="M26 36Q35 28 54 31L74 32Q84 27 91 37L90 53Q77 62 57 59L35 59Q22 53 24 43Z" fill="url(#gg-dog-fur)"/>
-<path d="M26 42Q37 45 42 50L48 60Q36 65 28 56L23 48Z" fill="#fff5e7"/>
-<path d="M59 39Q68 46 72 38L84 34 95 43 88 60 79 64 66 59 63 50Z" fill="#fff7ec"/>
-<g class="gg-dog-leg gg-dog-back-near"><path d="M33 48Q39 46 44 52L42 63 45 67 48 69Q49 73 43 74H33L30 70 31 60Z" fill="#fff7ec"/><path d="M33 48Q39 46 44 52L41 58 34 59 31 56Z" fill="#b18a68"/><path d="M33 68l2 3m4-3 1 4" stroke="#c1b09c" stroke-width=".8" fill="none"/></g>
-<g class="gg-dog-leg gg-dog-front-near"><path d="M77 48Q83 46 88 52L86 64 89 68 93 70Q93 74 87 74H77L74 71 75 61Z" fill="#fff7ec"/><path d="M77 68l2 3m4-3 1 4" stroke="#c1b09c" stroke-width=".8" fill="none"/></g>
-<path d="M72 30Q70 16 80 10 91 2 103 11 116 19 111 36L104 45 91 49 76 41Z" fill="url(#gg-dog-fur)"/>
-<path d="M84 9Q90 5 95 8L96 19 91 25 87 19Z" fill="#e7d4be"/>
-<path d="M78 14Q67 15 66 31L68 45Q70 50 76 45L83 31 84 19Z" fill="url(#gg-dog-ear)"/>
-<path d="M105 15Q116 18 115 31L112 44Q108 48 105 42L103 27Z" fill="#654733"/>
-<path d="M85 22Q91 18 99 23L108 29 106 39 99 43 87 40 80 32Z" fill="#49352d"/>
-<path d="M91 31Q96 29 103 32L107 37 102 43 95 44 89 40Z" fill="#e9ddcc"/>
-<path d="M96 30Q100 27 105 30L105 33 101 35 97 33Z" fill="#25201f"/>
-<path d="M100 36Q100 40 104 39" stroke="#3b2b26" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-<ellipse cx="88" cy="25" rx="2.6" ry="3.1" fill="#201b19"/><circle cx="89" cy="24" r=".8" fill="#fff"/>
-<ellipse cx="105" cy="25" rx="1.8" ry="2.4" fill="#201b19"/>
-<path d="M78 42Q86 46 96 44" fill="none" stroke="#3e3029" stroke-width="3" stroke-linecap="round"/><circle cx="91" cy="47" r="2.7" fill="#6d9097" stroke="#fff5e7" stroke-width=".7"/>
-<path d="M31 36Q44 32 52 35M46 39Q55 36 64 39M74 14Q71 22 71 36M77 18Q75 29 72 43M111 24L109 38" fill="none" stroke="#e5c4a3" stroke-width="1" stroke-linecap="round" opacity=".55"/>
-</g></svg></div></div><button id="gg-dog-pause" type="button" aria-label="Sæt hundens animation på pause" aria-pressed="false" title="Sæt animation på pause">Ⅱ</button></div><div class="in">
+<header class="top"><div class="in">
   <a class="logo" href="#top" id="logo"><img class="n" id="n" src="img/garage-galleriet.svg" alt="" width="64" height="64"><span data-navn>Garage Galleriet</span></a>
   <nav aria-label="Sider"><a href="#malerier">Malerier</a><a href="#solgte">Solgte værker</a><a href="#vaeg">Prøv på væggen</a><a href="#koeb">Sådan køber du</a><a href="#kontakt">Kontakt</a></nav>
   <a class="insta-top" href="https://www.instagram.com/garage_galleriet/" target="_blank" rel="noopener noreferrer" aria-label="Besøg Garage Galleriet på Instagram (åbner i ny fane)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
@@ -843,12 +799,5 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
 
 
 
-<script>
-(()=>{const track=document.getElementById('gg-dog-track'),button=document.getElementById('gg-dog-pause'),header=document.querySelector('.top');
-button.addEventListener('click',()=>{const paused=track.classList.toggle('gg-paused');button.setAttribute('aria-pressed',String(paused));button.setAttribute('aria-label',paused?'Start hundens animation':'Sæt hundens animation på pause');button.title=paused?'Start animation':'Sæt animation på pause';button.textContent=paused?'▶':'Ⅱ'});
-function resize(){document.documentElement.style.scrollPaddingTop=(Math.ceil(header.getBoundingClientRect().height)+8)+'px'}
-resize();if('ResizeObserver'in window)new ResizeObserver(resize).observe(header);else addEventListener('resize',resize);
-})();
-</script>
 </body>
 </html>
