@@ -64,6 +64,27 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 @media(max-width:480px){.gg-actions>*{width:100%}}
 @media(prefers-reduced-motion:reduce){.gg-reveal-now,.logo .n,.logo span{animation:none!important;transform:none!important;opacity:1!important}}
 </style>
+<style>
+/* Private room preview: all photo processing happens on the visitor's device. */
+.gg-room-modes{display:flex;flex-wrap:wrap;gap:8px}
+.gg-room-modes button{min-height:44px;padding:8px 12px;border:1px solid currentColor;border-radius:4px;color:inherit;background:transparent}
+.gg-room-modes button[aria-pressed=true]{background:var(--sun);color:var(--dark);border-color:var(--sun)}
+#gg-room-tools{display:grid;gap:12px}
+#gg-room-tools label{display:grid;gap:5px;font-size:15px}
+#gg-room-tools input[type=range]{width:100%;accent-color:var(--sun)}
+#gg-room-tools input[type=file]{width:100%;max-width:100%;font-size:14px}
+#gg-room-tools input::file-selector-button{border:0;border-radius:4px;background:var(--sun);color:var(--dark);padding:10px 12px;font:inherit;cursor:pointer;margin-right:8px}
+#gg-own-scene{position:relative;display:grid;place-items:center;min-height:100%;width:100%;background:#c9b8aa;padding:16px;overflow:hidden}
+#gg-room-stage{position:relative;width:100%;max-width:1100px;overflow:hidden;isolation:isolate;line-height:0}
+#gg-room-photo{width:100%;height:auto;max-height:780px;object-fit:contain;display:block}
+#gg-room-stage .gg-room-art{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:24%;aspect-ratio:1.5;cursor:grab;touch-action:none;line-height:normal;outline-offset:4px;box-shadow:0 6px 12px #0005}
+#gg-room-stage .gg-room-art:active{cursor:grabbing}
+#gg-room-stage .gg-room-art .ram{width:100%;height:100%;--r:clamp(3px,.6vw,9px);pointer-events:none}
+#gg-room-empty{max-width:32em;text-align:center;padding:45px 20px;color:#352019;line-height:1.55}
+#gg-room-empty h3{font-size:24px;margin-bottom:10px}
+#gg-room-status{font-size:14px;min-height:1.3em}
+@media(max-width:860px){#gg-own-scene{order:-1;min-height:280px;padding:10px}}
+</style>
 </head>
 <body>
 
@@ -154,12 +175,23 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 </style>
 <section class="rum" id="vaeg">
   <div class="styr">
-    <div><h2>Se det over sofaen</h2><p style="margin-top:12px;max-width:34em">Maleriet hænger i det rigtige størrelsesforhold på en væg, der er godt fire meter bred.</p></div>
+    <div><h2>Prøv kunst i din egen stue</h2><p style="margin-top:12px;max-width:34em">Se værkerne i vores eksempelstue, eller brug et billede af din egen væg.</p></div>
+    <div class="gg-room-modes" role="group" aria-label="Vælg stue"><button type="button" id="gg-room-default" aria-pressed="true">Eksempelstue</button><button type="button" id="gg-room-own" aria-pressed="false">Min egen stue</button></div>
+    <div id="gg-room-tools" hidden>
+      <label for="gg-room-file">Vælg et foto af din stue<input type="file" id="gg-room-file" accept="image/*"></label>
+      <p style="font-size:14px">Dit foto bliver kun behandlet på din enhed. Det uploades ikke til en server.</p>
+      <label for="gg-room-size">Maleriets størrelse på billedet<input type="range" id="gg-room-size" min="5" max="90" value="24"></label>
+      <label for="gg-room-x">Vandret placering<input type="range" id="gg-room-x" min="0" max="100" value="50"></label>
+      <label for="gg-room-y">Lodret placering<input type="range" id="gg-room-y" min="0" max="100" value="38"></label>
+      <div class="gg-room-modes"><button type="button" id="gg-room-reset">Nulstil placering</button><button type="button" id="gg-room-remove">Fjern foto</button></div>
+      <p id="gg-room-status" role="status">Vælg et foto for at komme i gang.</p>
+    </div>
     <div><h3>Vælg maleri</h3><div class="tom" id="tom"></div></div>
-    <div><h3>Vægfarve: <span id="farvenavn"></span></h3><div class="far" id="far"></div></div>
+    <div id="gg-wall-colors"><h3>Vægfarve: <span id="farvenavn"></span></h3><div class="far" id="far"></div></div>
     <div class="nu"><div aria-live="polite"><strong id="nu-t"></strong><span id="nu-m"></span></div><button class="b" type="button" id="nu-k"></button></div>
   </div>
-  <div class="scene"><div class="plade" id="plade"><div id="s-mal"></div><img class="lag lys" src="img/stue-lys.jpg" alt=""><img class="lag" src="img/stue-for.webp" alt="Stue med sofa, lampe og plante i sollys"><span class="maal" id="maal"></span></div></div>
+  <div class="scene" id="gg-default-scene"><div class="plade" id="plade"><div id="s-mal"></div><img class="lag lys" src="img/stue-lys.jpg" alt=""><img class="lag" src="img/stue-for.webp" alt="Stue med sofa, lampe og plante i sollys"><span class="maal" id="maal"></span></div></div>
+  <div id="gg-own-scene" hidden><div id="gg-room-empty"><h3>Din væg, din kunst</h3><p>Vælg et billede af din stue, og træk maleriet hen, hvor du vil have det. Du kan justere størrelsen, så det passer visuelt.</p></div><div id="gg-room-stage" hidden><img id="gg-room-photo" alt="Dit eget stuefoto"><div class="gg-room-art" id="gg-room-art" tabindex="0" role="group" aria-label="Flyt maleriet med piletasterne eller træk det"></div></div></div>
 </section>
 
 <style>
@@ -478,6 +510,65 @@ function galleri(){
   $('emner').innerHTML=['Alle',...new Set(aktive.map(v=>v.emne))].map(e=>`<button type="button" data-emne="${e}" aria-pressed="${e===emne}">${e}</button>`).join('');
   $('vaerker').innerHTML=aktive.filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${v.demo?'Eksempelmål: ':''}${maal(v)}</p><p class="pris">${v.demo?'AI-eksempel · ikke til salg':kr(v.pris)}</p><div class="gg-actions">${knap(v)}${ggShare(v)}</div></article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
 }
+let ggRoomMode=false,ggRoomUrl=null,ggRoomSeq=0;
+function ggRoomRender(){
+  const v=find(valgt)||alle()[0],art=$('gg-room-art');
+  if(!v){art.innerHTML='';return}
+  art.innerHTML=ram(v,v.t);
+  art.style.aspectRatio=v.b/v.h;
+  art.style.width=$('gg-room-size').value+'%';
+  art.style.left=$('gg-room-x').value+'%';
+  art.style.top=$('gg-room-y').value+'%';
+}
+function ggRoomSwitch(own){
+  ggRoomMode=own;$('gg-room-default').setAttribute('aria-pressed',String(!own));$('gg-room-own').setAttribute('aria-pressed',String(own));
+  $('gg-room-tools').hidden=!own;$('gg-wall-colors').hidden=own;$('gg-default-scene').hidden=own;$('gg-own-scene').hidden=!own;
+  ggRoomRender();
+}
+function ggRoomReset(){ $('gg-room-size').value=24;$('gg-room-x').value=50;$('gg-room-y').value=38;ggRoomRender() }
+function ggRoomRemove(){
+  ++ggRoomSeq;if(ggRoomUrl)URL.revokeObjectURL(ggRoomUrl);ggRoomUrl=null;
+  $('gg-room-file').value='';$('gg-room-photo').removeAttribute('src');$('gg-room-stage').hidden=true;$('gg-room-empty').hidden=false;
+  $('gg-room-status').textContent='Vælg et foto for at komme i gang.';ggRoomReset()
+}
+$('gg-room-default').onclick=()=>ggRoomSwitch(false);$('gg-room-own').onclick=()=>ggRoomSwitch(true);
+$('gg-room-reset').onclick=ggRoomReset;$('gg-room-remove').onclick=ggRoomRemove;
+for(const id of ['gg-room-size','gg-room-x','gg-room-y'])$(id).oninput=ggRoomRender;
+$('gg-room-file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;const seq=++ggRoomSeq;
+  if(f.size>40*1024*1024){$('gg-room-status').textContent='Billedet er for stort. Vælg et foto på højst 40 MB.';return}
+  $('gg-room-status').textContent='Indlæser dit foto lokalt…';
+  let temp=URL.createObjectURL(f);
+  try{
+    const img=new Image();img.src=temp;await img.decode();
+    if(seq!==ggRoomSeq)return;
+    const k=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Billedet kunne ikke læses')),'image/jpeg',.9));
+    if(seq!==ggRoomSeq)return;
+    if(ggRoomUrl)URL.revokeObjectURL(ggRoomUrl);ggRoomUrl=URL.createObjectURL(blob);
+    $('gg-room-photo').src=ggRoomUrl;
+    $('gg-room-stage').style.aspectRatio=c.width/c.height;
+    $('gg-room-stage').style.maxWidth=Math.min(1100,780*c.width/c.height)+'px';
+    $('gg-room-empty').hidden=true;$('gg-room-stage').hidden=false;
+    ggRoomReset();$('gg-room-status').textContent='Træk maleriet på fotoet, eller brug skyderne. Størrelsen er vejledende.'
+  }catch{if(seq===ggRoomSeq)$('gg-room-status').textContent='Fotoet kunne ikke åbnes. Prøv JPG eller PNG.'}
+  finally{URL.revokeObjectURL(temp)}
+};
+const ggArt=$('gg-room-art');
+let ggDrag=null;
+function ggSetPosition(x,y){
+  $('gg-room-x').value=Math.max(0,Math.min(100,x));$('gg-room-y').value=Math.max(0,Math.min(100,y));ggRoomRender();
+}
+ggArt.addEventListener('pointerdown',e=>{
+  if(e.button!==0||!ggRoomUrl)return;
+  ggDrag={id:e.pointerId,x:e.clientX,y:e.clientY,left:+$('gg-room-x').value,top:+$('gg-room-y').value};ggArt.setPointerCapture(e.pointerId);e.preventDefault()
+});
+ggArt.addEventListener('pointermove',e=>{if(!ggDrag||e.pointerId!==ggDrag.id)return;const q=$('gg-room-stage').getBoundingClientRect();if(q.width&&q.height)ggSetPosition(ggDrag.left+(e.clientX-ggDrag.x)*100/q.width,ggDrag.top+(e.clientY-ggDrag.y)*100/q.height)});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])ggArt.addEventListener(type,()=>ggDrag=null);
+ggArt.addEventListener('keydown',e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){e.preventDefault();ggSetPosition(+$('gg-room-x').value+d[0],+$('gg-room-y').value+d[1])}});
+window.addEventListener('pagehide',e=>{if(!e.persisted&&ggRoomUrl)URL.revokeObjectURL(ggRoomUrl)});
 function rum(){
   const v=find(valgt)||alle()[0],[n,k]=VAEGGE[farve],cy=v?Math.max(158,108+v.h/2):0;
   $('vaeg').hidden=!v;if(!v)return;valgt=v.id;
@@ -490,6 +581,7 @@ function rum(){
   $('maal').textContent=maal(v);$('maal').style.cssText=`left:50%;top:calc(${top+(v.h/2+2.2)/3.36}% + 12px)`;
   $('nu-t').innerHTML=v.t;$('nu-m').textContent=v.demo?`Eksempelmål: ${maal(v)} · Ikke til salg`:`${maal(v)}, ${kr(v.pris)}`;
   const b=$('nu-k');b.disabled=!!(v.solgt||v.demo);b.dataset.laeg=v.id;b.textContent=v.demo?'Ikke til salg':v.solgt?'Solgt':kurv.includes(v.id)?'Se kurven':'Læg i kurv';
+  ggRoomRender();
 }
 function visVaerk(id){
   const v=find(id);
