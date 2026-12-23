@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<title>Malerier til salg</title>
+<meta name="claude:search" content="En dansk webshop for originale, håndmalede malerier med et malet N som logo. Besøgende ser billederne hænge i et fotorealistisk galleri med okkergul væg, filtrerer og sorterer dem, prøver dem over en sofa i en solbeskinnet stue, zoomer ind på malingen, lægger dem i kurven og laver en bestilling. Ejeren kan lægge nye malerier op, rette dem og markere dem som solgt. Også kaldet kunstgalleri, kunstbutik, online art shop eller maleri-hjemmeside.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--wall:light-dark(#f7c236,#a87a1c);--shade:light-dark(#c8921a,#3d2a04);--ink:light-dark(#2a1526,#fbf0dc);--soft:light-dark(#6a5566,#c9b8c4);
+--paper:light-dark(#ffffff,#1d1220);--line:light-dark(#e2d9e0,#43324a);--blue:light-dark(#1f3fbf,#4562e6);--field:light-dark(#1f3fbf,#1a2d7a);--on:#ffffff;
+--floor:light-dark(#7b4630,#2b1713);--skirt:light-dark(#fff6df,#8a6a2c);--sun:#f7cf5c;--dark:#2a1526;
+--face:"Familjen Grotesk","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:clip}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--face)}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;overflow-wrap:break-word;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,46px)}img{display:block;max-width:100%}a{color:inherit}
+.in{max-width:1240px;margin-inline:auto}.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:4px;background:var(--blue);color:var(--on);font-weight:600;text-decoration:none;text-align:center}
+.b:hover{filter:brightness(1.12)}.b:active{transform:translateY(1px)}.b[disabled]{background:var(--line);color:var(--soft);cursor:default;filter:none}
+.b.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.n{display:block;fill:none;stroke-linecap:round}.n .a{stroke:var(--na,var(--ink))}.n .b{stroke:var(--nb,var(--blue))}
+.ram{display:block;position:relative;border:var(--r,10px) solid transparent;border-image:var(--ri) 44/var(--r,10px) stretch;box-shadow:0 1px 2px #1a0a0066,0 .5em .7em -.15em #1a0a0070,0 1.6em 1.8em -.5em #1a0a0066,0 2.6em 3.4em -1em #1a0a0040}
+.ram>*{position:absolute;inset:0;width:100%;height:100%}.ram img{object-fit:cover}.ram::after{content:"";position:absolute;inset:0;box-shadow:inset 0 .22em .3em -.1em #0009,inset .1em 0 .16em -.06em #0006}
+.lag{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;pointer-events:none}.lys{mix-blend-mode:multiply}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--paper);padding:0 max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);min-height:68px}
+[hidden]{display:none!important}.logo{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:-.01em;text-decoration:none;margin-right:auto}.logo .n{width:48px;height:48px}
+.top nav{display:flex;gap:inherit}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.kurv.let{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.kurv{min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:var(--ink);color:var(--paper);font-weight:600;white-space:nowrap}
+@media(max-width:720px){html{scroll-padding-top:116px}.top .in{flex-wrap:wrap;gap:0 14px;padding-top:8px}.top nav{order:3;width:100%;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top nav a{padding:10px 0;flex:none}}
+@media(max-width:480px){.top .in:has(#aabn-konto:not([hidden])) .logo span{display:none}}
+</style>
+<header class="top"><div class="in">
+  <a class="logo" href="#top" id="logo"><svg class="n" id="n" viewBox="0 0 100 100" aria-hidden="true"><path class="a" stroke-linecap="butt" stroke-width="19.9" d="M20.9 89.5Q20.6 65.8 21.3 42.2"/><path class="a" stroke-width="0.91" d="M10.8 90.2Q10.5 52.8 12.8 15.3M11.5 91.4Q11.1 52.5 13.6 13.5M12.2 91.4Q11.8 53.1 14.2 15.0M12.9 91.6Q12.5 53.1 14.9 14.6M13.6 92.1Q13.1 53.7 15.5 15.3M14.3 92.0Q13.8 53.1 16.3 14.3M15.0 92.2Q14.5 53.0 16.9 13.9M15.7 93.1Q15.2 54.0 17.5 15.1M16.4 93.6Q16.1 67.2 17.0 40.7M17.3 33.8Q17.7 24.7 18.2 15.6M17.1 93.8Q16.6 60.8 18.2 27.8M18.6 19.4Q18.7 17.7 18.8 16.0M17.8 94.5Q17.4 63.2 18.7 32.0M19.1 23.5Q19.3 19.2 19.6 14.8M18.5 94.6Q18.1 67.8 19.0 40.9M19.7 24.7Q19.9 20.1 20.2 15.6M19.3 95.1Q18.6 59.7 20.4 24.3M20.6 19.7Q20.7 17.8 20.8 15.8M19.9 94.4Q19.4 62.1 20.8 29.9M21.0 25.4Q21.2 21.0 21.5 16.6M20.6 94.8Q20.0 58.4 21.9 22.0M21.3 94.1Q20.6 54.1 22.9 14.2M22.0 93.8Q21.3 54.3 23.6 14.8M22.7 94.1Q22.0 54.2 24.3 14.4M23.4 93.8Q22.7 54.7 24.9 15.7M24.1 93.9Q23.5 59.0 25.1 24.1M25.4 19.3Q25.5 17.2 25.6 15.0M24.8 93.8Q24.3 64.4 25.3 35.1M25.8 24.4Q26.0 20.7 26.1 17.0M25.5 94.0Q24.7 55.2 26.8 16.6M26.2 94.0Q25.4 54.1 27.6 14.3M26.9 94.4Q26.1 53.0 28.4 11.8M27.6 94.3Q26.7 51.9 29.2 9.6M28.3 94.0Q27.4 50.7 30.0 7.6M29.0 92.8Q28.5 67.1 29.2 41.3M29.6 28.5Q30.0 19.0 30.5 9.6M29.7 92.6Q28.8 51.7 31.1 10.9M30.4 92.2Q29.5 52.2 31.7 12.3M31.1 91.0Q30.2 52.3 32.3 13.7"/><path class="b" stroke-linecap="butt" stroke-width="19.9" d="M16.2 10.5Q34.1 35.8 54.0 59.5"/><path class="b" stroke-width="0.91" d="M23.2 2.9Q52.8 45.7 88.4 83.5M22.6 3.2Q52.3 46.1 88.0 84.1M21.5 2.9Q40.6 30.4 62.1 56.0M68.4 63.3Q78.1 74.3 88.1 85.1M20.9 3.3Q42.1 33.9 66.4 62.0M79.4 76.7Q84.3 82.0 89.2 87.4M20.2 3.5Q43.8 37.6 71.2 68.5M84.0 82.6Q86.5 85.4 89.0 88.1M19.4 3.5Q40.2 33.5 63.9 61.2M72.9 71.4Q80.4 79.8 88.0 88.1M18.9 4.1Q39.8 34.2 63.6 61.9M77.0 77.0Q81.5 81.9 85.9 86.8M18.2 4.2Q37.0 31.3 58.1 56.5M67.3 67.2Q75.3 76.2 83.5 85.1M17.2 4.1Q39.7 36.5 65.5 66.2M78.2 80.3Q80.1 82.4 82.0 84.5M16.6 4.4Q38.2 35.6 63.0 64.3M74.1 76.8Q78.1 81.2 82.0 85.5M15.9 4.6Q37.6 35.9 62.5 64.8M75.9 79.8Q79.5 83.8 83.2 87.7M15.2 4.9Q41.8 43.3 73.2 77.8M14.5 5.1Q46.4 51.1 85.0 91.6M13.9 5.4Q46.0 51.7 84.9 92.5M13.8 6.5Q45.2 51.7 83.1 91.6M13.2 6.9Q44.3 51.7 81.9 91.2M12.8 7.5Q43.2 51.3 79.9 90.0M12.3 8.1Q42.9 52.0 79.7 90.8M11.7 8.4Q35.6 42.6 63.2 73.7M73.0 84.5Q75.7 87.5 78.5 90.5M11.1 8.8Q30.5 36.3 52.1 62.0M57.1 67.8Q67.2 79.3 77.6 90.5M10.4 9.0Q31.3 38.8 54.9 66.4M64.4 77.1Q70.3 83.6 76.4 90.1M9.9 9.5Q32.7 42.1 58.9 71.9M64.3 77.9Q69.5 83.7 74.9 89.5M9.1 9.5Q39.2 52.8 75.4 91.1M8.7 10.2Q39.4 54.2 76.4 93.1M8.2 10.8Q39.4 55.4 77.0 94.7M8.1 11.8Q39.5 56.6 77.3 96.0M8.1 12.9Q39.0 57.0 76.2 95.9M7.8 13.8Q38.2 57.0 74.7 95.2M7.7 14.8Q37.0 56.4 72.1 93.3M7.8 16.0Q36.5 56.7 70.7 92.9"/><path class="a" stroke-linecap="butt" stroke-width="19.9" d="M80.0 88.5Q80.4 63.9 79.7 39.4"/><path class="a" stroke-width="0.91" d="M69.9 89.6Q70.8 47.8 68.5 6.1M70.6 89.7Q71.5 48.5 69.2 7.4M71.3 90.7Q71.9 61.9 71.0 33.2M70.5 20.5Q70.3 15.3 70.0 10.1M72.0 91.2Q72.7 55.4 71.1 19.6M72.7 91.7Q73.3 60.2 72.2 28.7M71.8 20.4Q71.7 16.5 71.5 12.6M73.4 92.0Q74.0 60.4 72.9 28.8M72.5 20.9Q72.3 16.4 72.1 11.9M74.1 92.0Q74.7 59.0 73.4 25.9M72.9 15.3Q72.9 13.5 72.8 11.7M74.8 92.4Q75.5 56.9 73.9 21.4M73.7 16.7Q73.5 12.6 73.3 8.4M75.5 92.4Q76.2 55.7 74.5 19.1M76.2 92.9Q76.7 64.5 75.8 36.1M75.1 17.6Q74.8 12.7 74.6 7.7M76.9 93.1Q77.5 61.1 76.2 29.1M75.6 15.6Q75.4 10.7 75.2 5.8M77.6 93.0Q78.0 64.9 77.2 36.9M76.7 23.1Q76.2 13.6 75.7 4.1M78.3 93.3Q78.8 62.7 77.7 32.1M77.4 24.6Q76.9 14.1 76.4 3.5M79.0 92.9Q79.5 62.2 78.4 31.5M77.9 20.4Q77.5 12.1 77.0 3.9M79.7 92.7Q80.4 49.6 77.9 6.6M80.4 92.7Q81.1 50.4 78.6 8.2M81.1 92.0Q81.7 50.6 79.3 9.2M81.8 92.1Q82.4 51.6 80.1 11.1M82.5 91.9Q83.0 59.3 81.5 26.8M81.0 15.1Q80.8 11.9 80.6 8.7M83.2 92.1Q83.7 55.7 81.9 19.4M81.4 9.9Q81.3 8.2 81.2 6.4M83.9 92.3Q84.2 63.6 83.2 35.0M82.9 27.0Q82.4 15.5 81.7 3.9M84.6 92.0Q85.2 48.5 82.4 5.1M85.3 92.0Q85.9 48.4 83.1 5.0M86.0 92.2Q86.5 49.9 83.9 7.8M86.7 91.7Q87.2 50.0 84.6 8.3M87.4 92.1Q87.9 51.0 85.4 9.9M88.1 91.5Q88.6 50.5 86.0 9.6M88.8 91.4Q89.2 50.5 86.7 9.7M89.5 90.8Q89.9 49.3 87.3 7.9M90.2 90.5Q90.6 49.8 88.0 9.1"/></svg><span data-navn>Galleri N</span></a>
+  <nav aria-label="Sider"><a href="#malerier">Malerier</a><a href="#vaeg">Prøv på væggen</a><a href="#koeb">Sådan køber du</a><a href="#kontakt">Kontakt</a></nav>
+  <button class="kurv let" id="aabn-konto" type="button" hidden>Log ind</button>
+  <button class="kurv" id="aabn-kurv" type="button">Kurv <span id="antal">0</span></button>
+</div></header>
+
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--wall);padding:0 max(5vw,16px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);min-height:max(620px,min(860px,calc(100vh - 68px)));padding-bottom:max(198px,calc(13.3vw - 14px))}
+.ord{padding-top:clamp(26px,4.4vw,60px);position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start}
+.ord h1{font-size:clamp(42px,5.5vw,72px);line-height:.98;letter-spacing:-.035em}.ord p{font-size:20px;line-height:1.4;margin:20px 0 26px;max-width:22em;text-wrap:balance}
+.ord div{display:flex;flex-wrap:wrap;gap:12px}
+.hang{position:relative;align-self:center;aspect-ratio:196/145;width:min(100%,calc((100vh - 322px)*1.36));min-width:min(100%,420px);justify-self:end;margin-top:34px;--r:clamp(6px,.85vw,11px);font-size:clamp(8px,1vw,14px)}
+.hang button{position:absolute;padding:0;border:0;background:none;transition:transform .2s}.hang button:hover{transform:translateY(-4px)}
+.hero .lag{z-index:2;height:calc(100% + 56px)}.nat{display:none}
+:root[data-theme=dark] .hero .nat{display:block}:root[data-theme=dark] .hero .dag{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero .nat{display:block}:root:not([data-theme=light]) .hero .dag{display:none}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px;padding-bottom:222px}.hero .lag{object-position:100% 100%}.hang{width:min(100%,600px);justify-self:center;margin:22px 0 14px}.ord p{margin:14px 0 20px;font-size:18px}}
+@media(max-width:560px){.hero .in{padding-bottom:186px}}
+</style>
+<main id="top">
+<section class="hero"><div class="in">
+  <div class="ord">
+    <h1>Originale malerier til din væg</h1>
+    <p>Alle billeder er malet i hånden, og der findes kun ét af hvert.</p>
+    <div><a class="b" href="#malerier">Se malerierne</a><a class="b alt" href="#vaeg">Prøv på væggen</a></div>
+  </div>
+  <div class="hang" id="hang"></div>
+</div>
+<img class="lag lys dag" src="img/galleri-lys.jpg" alt=""><img class="lag dag" src="img/galleri-for.webp" alt="">
+<img class="lag lys nat" src="img/galleri-nat-lys.jpg" alt=""><img class="lag nat" src="img/galleri-nat-for.webp" alt="">
+</section>
+
+<style>
+.hoved{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:end;justify-content:space-between}
+.hoved p{color:var(--soft);margin-top:8px}
+.valg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:26px 0 34px}
+.valg button{min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.valg button:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}.valg button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper)}
+.valg label{margin-left:auto;display:flex;gap:10px;align-items:center;color:var(--soft)}.valg select{color:var(--ink)}
+.vaerker{display:flex;flex-wrap:wrap;gap:52px 28px;container-type:inline-size}
+.v{flex:var(--a) 1 calc(var(--a)*var(--hoejde));max-width:calc(var(--a)*340px);--hoejde:25cqi;display:flex;flex-direction:column}
+.v .bil{padding:0;border:0;background:none;display:block;width:100%;aspect-ratio:var(--a);transition:transform .2s}.v .bil{position:relative}.v .bil .ram{position:absolute;inset:0;font-size:11px}.v .bil:hover{transform:translateY(-4px)}
+.v h3{font-size:19px;line-height:1.2;margin-top:28px}.v p{color:var(--soft);font-size:15px}
+.v .pris{color:var(--ink);font-size:23px;font-weight:700;line-height:1.3;margin:4px 0 12px;white-space:nowrap}
+.v .b{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 16px}
+@container(min-width:820px){.v{--hoejde:20cqi}}
+@media(max-width:600px){.vaerker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;align-items:end;--r:7px}.v{max-width:none}.v .b{align-self:stretch;padding:8px}.valg label{margin-left:0}.v h3{font-size:17px}}
+</style>
+<section class="band" id="malerier"><div class="in">
+  <div class="hoved"><div><h2>Malerierne</h2><p>Billeder, priser og fragt er eksempler, indtil butikkens egne er sat ind.</p></div></div>
+  <div class="valg"><span id="emner" style="display:contents"></span>
+    <label for="sorter">Sortér <select id="sorter"><option value="nyt">Nyeste først</option><option value="lav">Laveste pris</option><option value="hoej">Højeste pris</option><option value="stor">Største først</option></select></label></div>
+  <div class="vaerker" id="vaerker"></div>
+</div></section>
+
+<style>
+.rum{background:var(--field);color:var(--on);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(62%,1040px))}
+.rum .styr{padding:clamp(40px,4.6vw,72px) clamp(20px,3.4vw,56px) clamp(36px,4.4vw,72px) max(5vw,16px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;gap:22px}
+.rum :focus-visible{outline-color:var(--sun)}
+.tom{max-height:min(236px,60vw);overflow-y:auto;padding:4px;margin:-4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px}
+.tom button{padding:0;border:0;background:none;aspect-ratio:1;border-radius:3px;overflow:hidden}.tom img{width:100%;height:100%;object-fit:cover}
+.tom button[aria-pressed=true]{box-shadow:0 0 0 4px var(--sun)}
+.far{display:flex;flex-wrap:wrap;gap:10px}.far button{width:44px;height:44px;border-radius:50%;border:2px solid #ffffff66;background:var(--k)}.far button[aria-pressed=true]{border-color:var(--field);box-shadow:0 0 0 4px var(--sun)}
+.rum h3{font-size:16px;font-weight:600;margin-bottom:10px}.rum .nu{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.nu strong{display:block;font-size:22px;line-height:1.2}.rum .b{background:var(--sun);color:var(--dark)}.rum .b[disabled]{background:#ffffff33;color:var(--on)}
+.scene{position:relative;overflow:hidden;aspect-ratio:1.25;min-height:100%;width:100%;container-type:size}
+/* pladen dækker altid scenen; 1 cm på væggen = 1/420 af dens bredde */
+.plade{position:absolute;bottom:0;left:50%;width:max(100cqw,125cqh);aspect-ratio:1.25;transform:translateX(-50%);isolation:isolate;background:var(--v);transition:background-color .35s}
+.plade .ram{position:absolute;transform:translate(-50%,-50%);--r:calc(100cqw/420*2.2);font-size:calc(100cqw/420*4);container-type:normal}
+.maal{position:absolute;z-index:3;font-size:15px;font-weight:600;color:var(--dark);background:#fffffff0;border-radius:3px;padding:2px 9px;transform:translate(-50%,0);white-space:nowrap}
+@media(max-width:860px){.rum{grid-template-columns:minmax(0,1fr)}.scene{order:-1;min-height:0}.rum .styr{padding:36px max(5vw,16px)}.tom{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none}}
+@media(max-width:560px){.tom{grid-template-columns:repeat(4,minmax(0,1fr))}.scene{aspect-ratio:1.05}}
+</style>
+<section class="rum" id="vaeg">
+  <div class="styr">
+    <div><h2>Se det over sofaen</h2><p style="margin-top:12px;max-width:34em">Maleriet hænger i det rigtige størrelsesforhold på en væg, der er godt fire meter bred.</p></div>
+    <div><h3>Vælg maleri</h3><div class="tom" id="tom"></div></div>
+    <div><h3>Vægfarve: <span id="farvenavn"></span></h3><div class="far" id="far"></div></div>
+    <div class="nu"><div aria-live="polite"><strong id="nu-t"></strong><span id="nu-m"></span></div><button class="b" type="button" id="nu-k"></button></div>
+  </div>
+  <div class="scene"><div class="plade" id="plade"><div id="s-mal"></div><img class="lag lys" src="img/stue-lys.jpg" alt=""><img class="lag" src="img/stue-for.webp" alt="Stue med sofa, lampe og plante i sollys"><span class="maal" id="maal"></span></div></div>
+</section>
+
+<style>
+.naer{padding:0 max(5vw,16px);min-height:clamp(380px,42vw,640px);display:flex;align-items:flex-end;background:var(--dark) url(img/naerbillede.jpg) 50% 50%/cover}
+.naer .in{width:100%}.naer .in>div{background:var(--wall);color:var(--ink);width:min(440px,100%);padding:clamp(24px,3vw,40px)}.naer p{margin:12px 0 20px;font-size:18px}
+</style>
+<section class="naer"><div class="in"><div><h2>Gå helt tæt på</h2><p>Åbn et maleri, og klik på det for at se penselstrøgene.</p><button class="b" type="button" id="naer-k"></button></div></div></section>
+
+<style>
+.trin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin:34px 0 clamp(40px,5vw,64px)}
+.trin h3,.fragt h3{font-size:22px;line-height:1.2;margin-bottom:8px}.trin div{border-top:4px solid var(--ink);padding-top:16px}
+.fragt{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:32px clamp(24px,5vw,72px)}
+.fragt li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}.fragt ul{list-style:none;margin:0;padding:0}.fragt b{font-size:22px;white-space:nowrap}
+@media(max-width:760px){.trin,.fragt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="koeb"><div class="in">
+  <h2>Sådan køber du</h2>
+  <div class="trin">
+    <div><h3>Læg i kurven</h3><p>Vælg et eller flere billeder, og skriv dit navn og din mail i kurven.</p></div>
+    <div><h3>Send bestillingen</h3><p>Du får svar med betalingsoplysninger. Billedet er dit, så snart købet er bekræftet.</p></div>
+    <div><h3>Hent det, eller få det sendt</h3><p>Hent billedet i atelieret, eller få det sendt med hjørnebeskyttelse i en stiv papkasse.</p></div>
+  </div>
+  <div class="fragt">
+    <div><h3>Fragt i Danmark</h3><ul id="fragt"></ul></div>
+    <div><h3>Hvis du fortryder</h3><p>Du har 14 dages fortrydelsesret, fra du får billedet. Send det tilbage i samme emballage, så får du pengene igen.</p></div>
+  </div>
+</div></section>
+
+<style>
+.nyt{background:var(--field);color:var(--on)}.nyt .in{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:24px clamp(24px,5vw,72px);align-items:end}.nyt p{font-size:18px;margin-top:14px;max-width:34em}.nyt .b{background:var(--sun);color:var(--dark);justify-self:start}
+@media(max-width:760px){.nyt .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="nyt band" id="nyheder" hidden><div class="in"><div><h2>Se de nye billeder først</h2><p>Log ind med din mail, så skriver vi til dig, når der kommer et nyt maleri. Du kan altid slå det fra igen.</p></div><button class="b" type="button" data-konto>Få mails om nye billeder</button></div></section>
+</main>
+
+<style>
+.bund{background:var(--wall)}.gulv .n{width:64px;height:64px;--na:#fff6df;--nb:#f0bd35}.bund .in{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:32px clamp(24px,5vw,72px)}
+.bund p{max-width:36em;margin-top:14px;font-size:18px}.bund dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-content:start}.bund dt{font-weight:600}.bund dd{margin:0;overflow-wrap:anywhere}
+.gulv{background:var(--floor);border-top:14px solid var(--skirt);color:#fff6df;padding:20px max(5vw,16px);font-size:15px}.gulv .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;justify-content:space-between}
+@media(max-width:760px){.bund .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="kontakt">
+  <div class="bund band"><div class="in">
+    <div><h2>Om maleren</h2><p id="om"></p></div>
+    <dl id="kontaktliste"></dl>
+  </div></div>
+  <div class="gulv"><div class="in"><svg class="n" viewBox="0 0 100 100" role="img" aria-label="N"><path class="a" stroke-linecap="butt" stroke-width="19.9" d="M20.9 89.5Q20.6 65.8 21.3 42.2"/><path class="a" stroke-width="0.91" d="M10.8 90.2Q10.5 52.8 12.8 15.3M11.5 91.4Q11.1 52.5 13.6 13.5M12.2 91.4Q11.8 53.1 14.2 15.0M12.9 91.6Q12.5 53.1 14.9 14.6M13.6 92.1Q13.1 53.7 15.5 15.3M14.3 92.0Q13.8 53.1 16.3 14.3M15.0 92.2Q14.5 53.0 16.9 13.9M15.7 93.1Q15.2 54.0 17.5 15.1M16.4 93.6Q16.1 67.2 17.0 40.7M17.3 33.8Q17.7 24.7 18.2 15.6M17.1 93.8Q16.6 60.8 18.2 27.8M18.6 19.4Q18.7 17.7 18.8 16.0M17.8 94.5Q17.4 63.2 18.7 32.0M19.1 23.5Q19.3 19.2 19.6 14.8M18.5 94.6Q18.1 67.8 19.0 40.9M19.7 24.7Q19.9 20.1 20.2 15.6M19.3 95.1Q18.6 59.7 20.4 24.3M20.6 19.7Q20.7 17.8 20.8 15.8M19.9 94.4Q19.4 62.1 20.8 29.9M21.0 25.4Q21.2 21.0 21.5 16.6M20.6 94.8Q20.0 58.4 21.9 22.0M21.3 94.1Q20.6 54.1 22.9 14.2M22.0 93.8Q21.3 54.3 23.6 14.8M22.7 94.1Q22.0 54.2 24.3 14.4M23.4 93.8Q22.7 54.7 24.9 15.7M24.1 93.9Q23.5 59.0 25.1 24.1M25.4 19.3Q25.5 17.2 25.6 15.0M24.8 93.8Q24.3 64.4 25.3 35.1M25.8 24.4Q26.0 20.7 26.1 17.0M25.5 94.0Q24.7 55.2 26.8 16.6M26.2 94.0Q25.4 54.1 27.6 14.3M26.9 94.4Q26.1 53.0 28.4 11.8M27.6 94.3Q26.7 51.9 29.2 9.6M28.3 94.0Q27.4 50.7 30.0 7.6M29.0 92.8Q28.5 67.1 29.2 41.3M29.6 28.5Q30.0 19.0 30.5 9.6M29.7 92.6Q28.8 51.7 31.1 10.9M30.4 92.2Q29.5 52.2 31.7 12.3M31.1 91.0Q30.2 52.3 32.3 13.7"/><path class="b" stroke-linecap="butt" stroke-width="19.9" d="M16.2 10.5Q34.1 35.8 54.0 59.5"/><path class="b" stroke-width="0.91" d="M23.2 2.9Q52.8 45.7 88.4 83.5M22.6 3.2Q52.3 46.1 88.0 84.1M21.5 2.9Q40.6 30.4 62.1 56.0M68.4 63.3Q78.1 74.3 88.1 85.1M20.9 3.3Q42.1 33.9 66.4 62.0M79.4 76.7Q84.3 82.0 89.2 87.4M20.2 3.5Q43.8 37.6 71.2 68.5M84.0 82.6Q86.5 85.4 89.0 88.1M19.4 3.5Q40.2 33.5 63.9 61.2M72.9 71.4Q80.4 79.8 88.0 88.1M18.9 4.1Q39.8 34.2 63.6 61.9M77.0 77.0Q81.5 81.9 85.9 86.8M18.2 4.2Q37.0 31.3 58.1 56.5M67.3 67.2Q75.3 76.2 83.5 85.1M17.2 4.1Q39.7 36.5 65.5 66.2M78.2 80.3Q80.1 82.4 82.0 84.5M16.6 4.4Q38.2 35.6 63.0 64.3M74.1 76.8Q78.1 81.2 82.0 85.5M15.9 4.6Q37.6 35.9 62.5 64.8M75.9 79.8Q79.5 83.8 83.2 87.7M15.2 4.9Q41.8 43.3 73.2 77.8M14.5 5.1Q46.4 51.1 85.0 91.6M13.9 5.4Q46.0 51.7 84.9 92.5M13.8 6.5Q45.2 51.7 83.1 91.6M13.2 6.9Q44.3 51.7 81.9 91.2M12.8 7.5Q43.2 51.3 79.9 90.0M12.3 8.1Q42.9 52.0 79.7 90.8M11.7 8.4Q35.6 42.6 63.2 73.7M73.0 84.5Q75.7 87.5 78.5 90.5M11.1 8.8Q30.5 36.3 52.1 62.0M57.1 67.8Q67.2 79.3 77.6 90.5M10.4 9.0Q31.3 38.8 54.9 66.4M64.4 77.1Q70.3 83.6 76.4 90.1M9.9 9.5Q32.7 42.1 58.9 71.9M64.3 77.9Q69.5 83.7 74.9 89.5M9.1 9.5Q39.2 52.8 75.4 91.1M8.7 10.2Q39.4 54.2 76.4 93.1M8.2 10.8Q39.4 55.4 77.0 94.7M8.1 11.8Q39.5 56.6 77.3 96.0M8.1 12.9Q39.0 57.0 76.2 95.9M7.8 13.8Q38.2 57.0 74.7 95.2M7.7 14.8Q37.0 56.4 72.1 93.3M7.8 16.0Q36.5 56.7 70.7 92.9"/><path class="a" stroke-linecap="butt" stroke-width="19.9" d="M80.0 88.5Q80.4 63.9 79.7 39.4"/><path class="a" stroke-width="0.91" d="M69.9 89.6Q70.8 47.8 68.5 6.1M70.6 89.7Q71.5 48.5 69.2 7.4M71.3 90.7Q71.9 61.9 71.0 33.2M70.5 20.5Q70.3 15.3 70.0 10.1M72.0 91.2Q72.7 55.4 71.1 19.6M72.7 91.7Q73.3 60.2 72.2 28.7M71.8 20.4Q71.7 16.5 71.5 12.6M73.4 92.0Q74.0 60.4 72.9 28.8M72.5 20.9Q72.3 16.4 72.1 11.9M74.1 92.0Q74.7 59.0 73.4 25.9M72.9 15.3Q72.9 13.5 72.8 11.7M74.8 92.4Q75.5 56.9 73.9 21.4M73.7 16.7Q73.5 12.6 73.3 8.4M75.5 92.4Q76.2 55.7 74.5 19.1M76.2 92.9Q76.7 64.5 75.8 36.1M75.1 17.6Q74.8 12.7 74.6 7.7M76.9 93.1Q77.5 61.1 76.2 29.1M75.6 15.6Q75.4 10.7 75.2 5.8M77.6 93.0Q78.0 64.9 77.2 36.9M76.7 23.1Q76.2 13.6 75.7 4.1M78.3 93.3Q78.8 62.7 77.7 32.1M77.4 24.6Q76.9 14.1 76.4 3.5M79.0 92.9Q79.5 62.2 78.4 31.5M77.9 20.4Q77.5 12.1 77.0 3.9M79.7 92.7Q80.4 49.6 77.9 6.6M80.4 92.7Q81.1 50.4 78.6 8.2M81.1 92.0Q81.7 50.6 79.3 9.2M81.8 92.1Q82.4 51.6 80.1 11.1M82.5 91.9Q83.0 59.3 81.5 26.8M81.0 15.1Q80.8 11.9 80.6 8.7M83.2 92.1Q83.7 55.7 81.9 19.4M81.4 9.9Q81.3 8.2 81.2 6.4M83.9 92.3Q84.2 63.6 83.2 35.0M82.9 27.0Q82.4 15.5 81.7 3.9M84.6 92.0Q85.2 48.5 82.4 5.1M85.3 92.0Q85.9 48.4 83.1 5.0M86.0 92.2Q86.5 49.9 83.9 7.8M86.7 91.7Q87.2 50.0 84.6 8.3M87.4 92.1Q87.9 51.0 85.4 9.9M88.1 91.5Q88.6 50.5 86.0 9.6M88.8 91.4Q89.2 50.5 86.7 9.7M89.5 90.8Q89.9 49.3 87.3 7.9M90.2 90.5Q90.6 49.8 88.0 9.1"/></svg><a href="#malerier">Se alle malerier</a></div></div>
+</footer>
+
+<style>
+dialog{color:var(--ink);background:var(--paper);border:0;padding:0}dialog::backdrop{background:#1a0c18b3}
+.luk{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:4px;background:var(--paper);display:grid;place-items:center;z-index:1}.luk svg{width:20px}
+#vis{width:min(1080px,94vw);max-height:92vh;overflow:auto;border-radius:6px}
+.vis{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.vis .flade{background:url(img/galleri-lys.jpg) 70% 0/220% auto,var(--wall);background-blend-mode:multiply;display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
+.vis .ram{--r:12px;font-size:15px;width:min(100%,calc(min(64vh,620px)*var(--a)));aspect-ratio:var(--a)}
+.zoom{display:block;padding:0;border:0;background:none;overflow:hidden;cursor:zoom-in}.zoom img{width:100%;height:100%;transition:transform .25s}.zoom[aria-pressed=true]{cursor:zoom-out;touch-action:none}.zoom[aria-pressed=true] img{transform:scale(2.6)}.vis .ram::after{pointer-events:none}
+.vis .t{padding:64px clamp(20px,3vw,36px) 32px;display:flex;flex-direction:column;gap:14px}.vis h2{font-size:32px}.vis dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}.vis dt{color:var(--soft)}.vis dd{margin:0}
+.vis .pris{font-size:32px;font-weight:700;margin-top:auto}
+.ark{position:fixed;inset:0 0 0 auto;margin:0;width:min(480px,100vw);max-width:none;height:100%;max-height:none;overflow:auto}
+.ark[open]{animation:ind .22s ease-out}@keyframes ind{from{transform:translateX(40px);opacity:0}}
+.ark .k{padding:26px clamp(16px,5vw,30px) 40px;display:flex;flex-direction:column;gap:20px}.ark h2{font-size:32px}
+#linjer{display:grid;gap:14px}.l{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center}.l img{width:72px;height:72px;object-fit:cover}.l button{border:0;background:none;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px;color:var(--soft)}
+.ark form{display:grid;gap:14px}.ark label.f{display:grid;gap:4px;font-weight:600}.ark :is(input[type=text],input[type=email],input[type=number],select,textarea){width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--paper);font-weight:400}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}legend{font-weight:600;padding:0}fieldset label{display:flex;gap:10px;align-items:center;min-height:44px}fieldset input{width:20px;height:20px;accent-color:var(--blue)}
+.sum{display:grid;gap:4px;border-top:4px solid var(--ink);padding-top:14px}.sum div{display:flex;justify-content:space-between}.sum .i{font-size:23px;font-weight:700}
+#faerdig{display:grid;gap:14px}#faerdig textarea{min-height:260px;line-height:1.45}[hidden]{display:none!important}
+@media(max-width:760px){.vis{grid-template-columns:minmax(0,1fr)}.vis .t{padding-top:24px}.vis .ram{width:min(100%,calc(46vh*var(--a)))}}
+</style>
+<dialog id="vis" aria-labelledby="vis-t"><button class="luk" type="button" aria-label="Luk"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="vis" id="vis-i"></div></dialog>
+
+<dialog id="kurv" class="ark" aria-labelledby="kurv-t"><button class="luk" type="button" aria-label="Luk kurven"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="k">
+  <h2 id="kurv-t">Din kurv</h2>
+  <div id="linjer"></div>
+  <form id="bestil">
+    <fieldset><legend>Levering</legend>
+      <label><input type="radio" name="lev" id="lev-send" value="send" checked>Send det til mig</label>
+      <label><input type="radio" name="lev" id="lev-hent" value="hent">Jeg henter i atelieret</label></fieldset>
+    <label class="f" for="navn">Navn<input type="text" id="navn" autocomplete="name" required></label>
+    <label class="f" for="mail">Mail<input type="email" id="mail" autocomplete="email" required></label>
+    <label class="f" for="adresse" id="adr">Adresse<input type="text" id="adresse" autocomplete="street-address" required></label>
+    <label class="f" for="besked">Besked (valgfri)<textarea id="besked" rows="2"></textarea></label>
+    <div class="sum" id="sum"></div>
+    <button class="b" type="submit">Lav bestilling</button>
+  </form>
+  <div id="faerdig" hidden>
+    <p id="faerdig-t"></p>
+    <textarea id="ordre" readonly aria-label="Din bestilling"></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b" id="mailto">Åbn i mail</a><button class="b alt" type="button" id="kopi">Kopiér teksten</button><button class="b alt" type="button" id="ret">Ret bestillingen</button></div>
+  </div>
+</div></dialog>
+
+<style>
+#konto .k section{display:grid;gap:14px;border-top:4px solid var(--ink);padding-top:18px}#konto .k>div[role]:has(>[hidden]){margin-bottom:-20px}#konto h3{font-size:22px;line-height:1.2}#konto label.t{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-weight:400}#konto input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--blue);margin-top:1px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#fil-felt{display:grid;place-items:center;min-height:190px;padding:26px;text-align:center;cursor:pointer;background:url(img/galleri-lys.jpg) 70% 0/300% auto,var(--wall);background-blend-mode:multiply;border-radius:4px;font-weight:600}#fil-felt.over{outline:4px dashed var(--ink);outline-offset:-10px}#fil-felt:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+#fil{position:absolute;opacity:0;width:1px;height:1px}#fil-vis{font-size:12px;width:min(100%,calc(250px*var(--a)));aspect-ratio:var(--a)}
+#egne{display:grid;gap:16px}#egne .l div button+button{margin-left:16px}
+#konto-fejl,#konto-ok{padding:12px 14px;border-radius:4px;font-weight:600}#konto-fejl{background:#b3261e;color:#fff}#konto-ok{background:var(--sun);color:var(--dark)}
+</style>
+<dialog id="konto" class="ark" aria-labelledby="konto-t"><button class="luk" type="button" aria-label="Luk"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2.4"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="k">
+  <h2 id="konto-t">Log ind</h2>
+  <div role="status"><p id="konto-ok" hidden></p></div><div role="alert"><p id="konto-fejl" hidden></p></div>
+  <form id="login">
+    <p>Skriv din mail, så sender vi en kode. Du skal ikke bruge en adgangskode.</p>
+    <label class="f" for="login-mail">Mail<input type="email" id="login-mail" autocomplete="email" required></label>
+    <button class="b" type="submit">Send kode</button>
+  </form>
+  <form id="kode" hidden>
+    <p id="kode-t"></p>
+    <label class="f" for="login-kode">Kode fra mailen<input type="text" id="login-kode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>
+    <button class="b" type="submit">Log ind</button><button class="b alt" type="button" id="ny-mail">Brug en anden mail</button>
+  </form>
+  <div id="inde" hidden style="display:grid;gap:14px"><p id="hvem"></p>
+    <label class="t" for="nyheder-til"><input type="checkbox" id="nyheder-til" data-live>Send mig en mail, når der kommer nye malerier. Jeg kan slå det fra her eller i hver mail.</label>
+    <button class="b alt" type="button" id="log-ud">Log ud</button></div>
+  <div id="ejer" hidden style="display:grid;gap:30px">
+    <section><h3 id="maleri-t">Læg et maleri op</h3>
+      <form id="maleri">
+        <label id="fil-felt" for="fil"><input type="file" id="fil" accept="image/*"><span id="fil-t">Vælg et billede, eller træk det herind</span><span class="ram" id="fil-vis" hidden><img alt=""></span></label>
+        <label class="f" for="m-t">Titel<input type="text" id="m-t" maxlength="80" required></label>
+        <div class="par"><label class="f" for="m-b">Bredde i cm<input type="number" id="m-b" min="5" max="400" step="1" required></label><label class="f" for="m-h">Højde i cm<input type="number" id="m-h" min="5" max="400" step="1" required></label></div>
+        <div class="par"><label class="f" for="m-pris">Pris i kr.<input type="number" id="m-pris" min="0" max="1000000" step="1" required></label><label class="f" for="m-f">Ramme<select id="m-f"><option value="eg">Egetræ</option><option value="sort">Sort liste</option><option value="hvid">Hvid svæveramme</option></select></label></div>
+        <div class="par"><label class="f" for="m-tek">Teknik<input type="text" id="m-tek" list="tek-liste" maxlength="60" required></label><label class="f" for="m-emne">Emne<input type="text" id="m-emne" list="emne-liste" maxlength="30" required></label></div>
+        <datalist id="tek-liste"><option>Olie på lærred</option><option>Akryl på lærred</option><option>Akvarel på papir</option></datalist><datalist id="emne-liste"></datalist>
+        <label class="f" for="m-alt">Hvad ser man på billedet?<input type="text" id="m-alt" maxlength="160" placeholder="Læses højt for blinde" required></label>
+        <label class="t" for="m-send" id="m-send-l"><input type="checkbox" id="m-send">Send en mail til alle, der har sagt ja til nyheder</label>
+        <button class="b" type="submit" id="m-gem">Læg op</button><button class="b alt" type="button" id="m-fortryd" hidden>Fortryd rettelse</button>
+      </form></section>
+    <section><h3>Dine malerier</h3><div id="egne"></div><label class="t" for="eksempler"><input type="checkbox" id="eksempler" data-live>Vis eksempelmalerierne på siden</label></section>
+    <p id="ejer-note"></p>
+  </div>
+</div></dialog>
+
+<script>
+{
+/* ---------- Ret her: butikkens oplysninger og malerier ---------- */
+const BUTIK={navn:'Galleri N',mail:'',telefon:'',atelier:'',cvr:'',
+  om:'Her kommer et par linjer om dig, der maler: hvad du maler, hvor du arbejder, og hvornår man kan komme forbi og se billederne.'};
+/* Kundelogin og nyhedsmails: udfyldes med projektets adresse og offentlige nøgle, når databasen er koblet på. */
+const SUPABASE={url:'',noegle:''};
+const FRAGT=[[60,'Længste side op til 60 cm',95],[100,'Længste side op til 100 cm',245],[999,'Større billeder',495]];
+/* b og h er bredde og højde i cm. solgt:true viser billedet som solgt. */
+const EKSEMPLER=[
+ {id:'vesterhav',t:'Vesterhav i blæst',b:120,h:80,pris:7800,tek:'Olie på lærred',ramme:'Hvid svæveramme',f:'hvid',emne:'Kyst',alt:'Bølge der bryder mod en sandstrand under lyse skyer'},
+ {id:'rapsmark',t:'Rapsmark i maj',b:100,h:70,pris:6200,tek:'Olie på lærred',ramme:'Egetræ',f:'eg',emne:'Landskab',alt:'Gul rapsmark med hjulspor op mod en gård med rødt tag'},
+ {id:'citroner',t:'Fire citroner',b:50,h:40,pris:1900,tek:'Akryl på lærred',ramme:'Sort liste',f:'sort',emne:'Stilleben',alt:'Citroner på et hvidt fad på en blåternet dug'},
+ {id:'tulipaner',t:'Tulipaner i grøn vase',b:50,h:70,pris:2800,tek:'Akryl på lærred',ramme:'Egetræ',f:'eg',emne:'Stilleben',alt:'Røde, orange, gule og lilla tulipaner i en grøn vase'},
+ {id:'havnen',t:'Havnen før regn',b:80,h:60,pris:4200,tek:'Olie på lærred',ramme:'Sort liste',f:'sort',emne:'Kyst',alt:'To fiskekuttere foran en række farvede huse under mørke skyer'},
+ {id:'buer',t:'To buer og en sol',b:110,h:140,pris:11500,tek:'Akryl på lærred',ramme:'Hvid svæveramme',f:'hvid',emne:'Abstrakt',alt:'Abstrakt maleri med en blå og en grøn bue og en gul cirkel'},
+ {id:'birke',t:'Birke i november',b:60,h:90,pris:4600,tek:'Olie på lærred',ramme:'Hvid svæveramme',f:'hvid',emne:'Landskab',alt:'Tre hvide birkestammer foran orange efterårsløv'},
+ {id:'regnfrakke',t:'Gul regnfrakke',b:42,h:52,pris:2200,tek:'Olie på plade',ramme:'Hvid svæveramme',f:'hvid',emne:'Kyst',solgt:true,alt:'Person i gul regnfrakke set bagfra ved havet'}
+];
+const VAEGGE=[['Støvet rosa','#e7b3a8'],['Kridhvid','#f3efe8'],['Gul okker','#e9b63a'],['Salviegrøn','#9fb29a'],['Duegrå','#8d99a8'],['Aubergine','#6a3f63']];
+/* ---------------------------------------------------------------- */
+
+let egne=[],visEks=true,lager=null;
+const $=i=>document.getElementById(i),esc=x=>String(x??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+/* alt fra databasen renses her, én gang, før det når siden */
+const RAMMER={eg:'Egetræ',sort:'Sort liste',hvid:'Hvid svæveramme'},tal=(x,m)=>Math.max(m,Math.round(Number(x))||m);
+const rens=v=>({id:String(v.id).replace(/[^\w-]/g,''),t:esc(v.t),alt:esc(v.alt),tek:esc(v.tek),emne:esc(v.emne),b:tal(v.b,1),h:tal(v.h,1),pris:tal(v.pris,0),f:RAMMER[v.f]?v.f:'eg',ramme:RAMMER[v.f]||RAMMER.eg,solgt:!!v.solgt,url:esc(v.url),raa:v});
+const alle=()=>[...egne,...(visEks?EKSEMPLER:[])];
+const kr=n=>n.toLocaleString('da-DK')+' kr.',maal=v=>`${v.b} × ${v.h} cm`,find=id=>alle().find(v=>v.id===id),src=v=>v.url||`img/${v.id}.jpg`,
+  ram=(v,alt=v.alt,st='')=>`<span class="ram" style="--ri:url(img/ramme-${v.f}.webp);${st}"><img src="${src(v)}" alt="${alt}"></span>`;
+let kurv=[],emne='Alle',valgt='vesterhav',farve=0;
+try{kurv=JSON.parse(localStorage.getItem('kurv')||'[]').filter(i=>typeof i==='string')}catch{}
+
+document.querySelectorAll('[data-navn]').forEach(e=>e.textContent=BUTIK.navn);
+$('logo').setAttribute('aria-label',BUTIK.navn+', til toppen');$('om').textContent=BUTIK.om;
+$('kontaktliste').innerHTML=[['Mail','mail'],['Telefon','telefon'],['Atelier','atelier'],['CVR','cvr']].map(([n,k])=>`<dt>${n}</dt><dd>${BUTIK[k]||'Ikke udfyldt endnu'}</dd>`).join('');
+$('fragt').innerHTML=[...FRAGT.map(f=>[f[1],f[2]]),['Afhentning i atelieret',0]].map(([n,p])=>`<li><span>${n}</span><b>${p?kr(p):'Gratis'}</b></li>`).join('');
+
+/* Hængningen i toppen: pladser [x, y, bredde, højde] i cm på 196 × 145 cm, de største først */
+const PLADSER=[[0,0,120,80],[134,8,50,70],[56,92,80,60],[2,92,42,52],[146,92,50,40]],FORREST=['vesterhav','tulipaner','havnen','regnfrakke','citroner'];
+function haeng(){
+  const v=[...egne,...(visEks?FORREST.map(i=>EKSEMPLER.find(e=>e.id===i)):[])].slice(0,5).sort((a,b)=>a.b/a.h-b.b/b.h);
+  const p=PLADSER.slice(0,v.length).sort((a,b)=>a[2]/a[3]-b[2]/b[3]);
+  $('hang').innerHTML=v.map((v,i)=>{const [x,y,B,H]=p[i],a=v.b/v.h,w=Math.min(B,H*a),h=w/a;
+    return `<button type="button" data-vis="${v.id}" aria-label="Se ${v.t}" style="left:${(x+(B-w)/2)/1.96}%;top:${(y+(H-h)/2)/1.45}%;width:${w/1.96}%">${ram(v,v.alt,`aspect-ratio:${a}`)}</button>`}).join('');
+  const n=alle()[0];$('naer-k').hidden=!n;if(n){$('naer-k').dataset.vis=n.id;$('naer-k').innerHTML='Åbn '+n.t}
+}
+
+const knap=v=>v.solgt?'<button class="b" type="button" disabled>Solgt</button>':`<button class="b" type="button" data-laeg="${v.id}" aria-label="${kurv.includes(v.id)?'Se kurven med':'Læg i kurv:'} ${v.t}">${kurv.includes(v.id)?'Se kurven':'Læg i kurv'}</button>`;
+
+function galleri(){
+  if(emne!=='Alle'&&!alle().some(v=>v.emne===emne))emne='Alle';
+  const s=$('sorter').value,o={nyt:()=>0,lav:(a,b)=>a.pris-b.pris,hoej:(a,b)=>b.pris-a.pris,stor:(a,b)=>b.b*b.h-a.b*a.h}[s];
+  $('emner').innerHTML=['Alle',...new Set(alle().map(v=>v.emne))].map(e=>`<button type="button" data-emne="${e}" aria-pressed="${e===emne}">${e}</button>`).join('');
+  $('vaerker').innerHTML=alle().filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${maal(v)}</p><p class="pris">${kr(v.pris)}</p>${knap(v)}</article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
+}
+function rum(){
+  const v=find(valgt)||alle()[0],[n,k]=VAEGGE[farve],cy=v?Math.max(158,108+v.h/2):0;
+  $('vaeg').hidden=!v;if(!v)return;valgt=v.id;
+  $('tom').innerHTML=alle().map(w=>`<button type="button" data-rum="${w.id}" aria-pressed="${w.id===valgt}" aria-label="${w.t}"><img src="${src(w)}" alt=""></button>`).join('');
+  $('far').innerHTML=VAEGGE.map(([m,c],i)=>`<button type="button" data-farve="${i}" aria-pressed="${i===farve}" aria-label="${m}" style="--k:${c}"></button>`).join('');
+  $('farvenavn').textContent=n.toLowerCase();$('plade').style.setProperty('--v',k);
+  /* pladen er 420 × 336 cm, og gulvlinjen ligger 63 cm oppe; rammen er 2,2 cm bred */
+  const top=(336-63-cy)/3.36;
+  $('s-mal').innerHTML=ram(v,v.t+' på væggen',`left:50%;top:${top}%;width:${(v.b+4.4)/4.2}%;aspect-ratio:${v.b+4.4}/${v.h+4.4}`);
+  $('maal').textContent=maal(v);$('maal').style.cssText=`left:50%;top:calc(${top+(v.h/2+2.2)/3.36}% + 12px)`;
+  $('nu-t').innerHTML=v.t;$('nu-m').textContent=`${maal(v)}, ${kr(v.pris)}`;
+  const b=$('nu-k');b.disabled=!!v.solgt;b.dataset.laeg=v.id;b.textContent=v.solgt?'Solgt':kurv.includes(v.id)?'Se kurven':'Læg i kurv';
+}
+function visVaerk(id){
+  const v=find(id);
+  $('vis-i').innerHTML=`<div class="flade"><span class="ram" style="--ri:url(img/ramme-${v.f}.webp);--a:${v.b/v.h}"><button class="zoom" type="button" aria-pressed="false" aria-label="Zoom ind på ${v.t}"><img src="${src(v)}" alt="${v.alt}"></button></span></div><div class="t"><h2 id="vis-t">${v.t}</h2><dl><dt>Størrelse</dt><dd>${maal(v)}</dd><dt>Teknik</dt><dd>${v.tek}</dd><dt>Ramme</dt><dd>${v.ramme}</dd></dl><p>Originalt maleri. Der findes kun dette ene.</p><p class="pris">${kr(v.pris)}</p>${knap(v)}<button class="b alt" type="button" data-proev="${id}">Prøv på væggen</button></div>`;
+  if(!$('vis').open)$('vis').showModal();
+}
+const varer=()=>kurv.map(find).filter(v=>v&&!v.solgt),hent=()=>$('lev-hent').checked;
+/* Billederne sendes samlet, så fragten følger det største. */
+const fragt=()=>{if(hent()||!varer().length)return 0;const m=Math.max(...varer().map(v=>Math.max(v.b,v.h)));return FRAGT.find(f=>m<=f[0])[2]};
+const total=()=>varer().reduce((s,v)=>s+v.pris,0)+fragt();
+function tegnKurv(){
+  const n=varer().length;$('antal').textContent=n;$('aabn-kurv').setAttribute('aria-label',`Åbn kurven, ${n} ${n===1?'maleri':'malerier'}`);
+  $('linjer').innerHTML=n?varer().map(v=>`<div class="l"><img src="${src(v)}" alt=""><div><strong>${v.t}</strong><br>${maal(v)}<br><button type="button" data-fjern="${v.id}" aria-label="Fjern ${v.t}">Fjern</button></div><strong>${kr(v.pris)}</strong></div>`).join(''):'<p>Kurven er tom. Find et billede, du kan lide, og læg det herned.</p><a class="b" href="#malerier" data-luk>Se malerierne</a>';
+  if(!n)$('faerdig').hidden=true;
+  $('bestil').hidden=!n||!$('faerdig').hidden;$('adr').hidden=hent();$('adresse').required=!hent();
+  $('sum').innerHTML=`<div><span>Malerier</span><span>${kr(total()-fragt())}</span></div><div><span>Fragt</span><span>${fragt()?kr(fragt()):'Gratis'}</span></div><div class="i"><span>I alt</span><span>${kr(total())}</span></div>`;
+}
+function gem(){try{localStorage.setItem('kurv',JSON.stringify(kurv))}catch{}$('faerdig').hidden=true;tegnKurv();galleri();rum()}
+const tegnAlt=()=>{haeng();galleri();rum();tegnKurv();if(lager?.ejer)tegnEgne()};
+const aabn=()=>{tegnKurv();if($('vis').open)$('vis').close();if(!$('kurv').open)$('kurv').showModal()};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');
+  if(e.target.matches('dialog'))e.target.close();
+  if(!t)return;const d=t.dataset;
+  if(t.matches('.luk'))t.closest('dialog').close();
+  if('luk'in d)$('kurv').close();
+  if('konto'in d)$('konto').showModal();
+  if(d.vis)visVaerk(d.vis);
+  if(d.laeg){if(!kurv.includes(d.laeg)){kurv.push(d.laeg);gem()}aabn()}
+  if(d.fjern){kurv=kurv.filter(i=>i!==d.fjern);gem()}
+  if(d.emne){emne=d.emne;galleri();document.querySelector('[data-emne][aria-pressed=true]').focus()}
+  if(d.rum){valgt=d.rum;rum();document.querySelector('[data-rum][aria-pressed=true]').focus({preventScroll:true})}
+  if(d.farve){farve=+d.farve;rum();document.querySelector('[data-farve][aria-pressed=true]').focus({preventScroll:true})}
+  if(d.proev){valgt=d.proev;rum();$('vis').close();$('vaeg').scrollIntoView()}
+});
+/* zoom: klik for at gå tæt på, bevæg musen eller fingeren for at se rundt */
+const peg=e=>{const z=e.target.closest('.zoom');if(!z)return;const q=z.getBoundingClientRect(),i=z.firstElementChild;if(e.type==='click'){const p=z.getAttribute('aria-pressed')!=='true';z.setAttribute('aria-pressed',p)}if(e.clientX||e.clientY)i.style.transformOrigin=`${(e.clientX-q.left)/q.width*100}% ${(e.clientY-q.top)/q.height*100}%`};
+$('vis').addEventListener('click',peg);$('vis').addEventListener('pointermove',peg);
+$('aabn-kurv').onclick=aabn;$('sorter').onchange=galleri;$('lev-send').onchange=$('lev-hent').onchange=tegnKurv;
+$('ret').onclick=()=>{$('faerdig').hidden=true;tegnKurv()};
+$('bestil').onsubmit=e=>{
+  e.preventDefault();const b=$('besked').value.trim();
+  const tekst=[`Hej ${BUTIK.navn}`,'','Jeg vil gerne købe:',...varer().map(v=>`- ${v.raa?.t||v.t}, ${maal(v)}, ${kr(v.pris)}`),'',hent()?'Levering: Jeg henter i atelieret':`Levering: Sendes til ${$('adresse').value.trim()}`,`Fragt: ${fragt()?kr(fragt()):'Gratis'}`,`I alt: ${kr(total())}`,...(b?['',b]:[]),'','Venlig hilsen',$('navn').value.trim(),$('mail').value.trim()].join('\n');
+  $('ordre').value=tekst;$('mailto').hidden=!BUTIK.mail;
+  $('mailto').href=`mailto:${BUTIK.mail}?subject=${encodeURIComponent('Bestilling af maleri')}&body=${encodeURIComponent(tekst)}`;
+  $('faerdig-t').textContent=BUTIK.mail?`Bestillingen er klar, men ikke sendt endnu. Send teksten til ${BUTIK.mail}.`:'Bestillingen er klar, men butikkens mailadresse mangler. Den kan sendes, når adressen er sat ind.';
+  $('faerdig').hidden=false;tegnKurv();$('ordre').scrollIntoView({block:'nearest'});
+};
+$('kopi').onclick=async()=>{try{await navigator.clipboard.writeText($('ordre').value);$('kopi').textContent='Kopieret'}catch{$('ordre').select();$('kopi').textContent='Teksten er markeret'}setTimeout(()=>$('kopi').textContent='Kopiér teksten',2500)};
+
+/* ---------- Login, nyhedsmails og upload ---------- */
+const besked=(t,fejl)=>{$('konto-ok').hidden=!t||fejl;$('konto-fejl').hidden=!t||!fejl;$(fejl?'konto-fejl':'konto-ok').textContent=t||'';if(t)$('konto').scrollTo(0,0)};
+/* kører en handling, låser knappen imens og viser fejlen, hvis den går galt */
+async function udfoer(knap,f,fejl){besked();knap.disabled=true;try{await f()}catch(e){console.error(e);besked(e?.vis||fejl,true)}finally{knap.disabled=false}}
+
+/* På claude.ai: ejeren (og inviterede redaktører) er allerede logget ind med deres egen konto. */
+async function claudeLager(){
+  const [db,user,filer]=await Promise.all(['db','user','assets'].map(n=>claude.use(n)));
+  if(!db)return null;
+  const ejer=!!await user?.canEdit()&&!!filer,c=db.collection('malerier');
+  return{ejer,start(ny){
+      c.onSnapshot(s=>ny(s.docs.map(d=>({id:d.id,...d.data(),url:'/_blob/'+d.data().billede})).sort((a,b)=>b.tid-a.tid)),e=>{console.error(e);besked('Malerierne kunne ikke hentes. Genindlæs siden.',true)});
+      db.doc('indstillinger/butik').onSnapshot(d=>{visEks=d.data()?.eksempler!==false;tegnAlt()},console.error)},
+    async gem(id,felter,blob){const billede=blob&&(await filer.upload(blob)).id;if(id){const g=billede&&(await c.doc(id).get()).data()?.billede;await c.doc(id).update({...felter,...(billede&&{billede})});if(g)await filer.delete(g).catch(console.error)}else await c.doc().set({...felter,billede,solgt:false,tid:Date.now()})},
+    ret:(id,f)=>c.doc(id).update(f),
+    async slet(v){await c.doc(v.id).delete();await filer.delete(v.billede).catch(console.error)},
+    eksempler:til=>db.doc('indstillinger/butik').set({eksempler:til})};
+}
+/* På eget domæne: login med mailkode, og databasen afgør, hvilken mail der er ejer. */
+async function supabaseLager(){
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'),s=createClient(SUPABASE.url,SUPABASE.noegle);
+  const ok=async p=>{const {data,error}=await p;if(error)throw error;return data},spand=s.storage.from('malerier');let ny;
+  const hentAlt=async()=>{const [m,i]=await Promise.all([ok(s.from('malerier').select('*').order('tid',{ascending:false})),ok(s.from('indstillinger').select('eksempler').maybeSingle())]);visEks=i?.eksempler!==false;ny(m.map(v=>({...v,url:spand.getPublicUrl(v.billede).data.publicUrl})))};
+  const l={kunder:true,ejer:false,mail:'',nyheder:false,
+    async hvem(){const {data:{session}}=await s.auth.getSession();l.mail=session?.user.email||'';l.ejer=l.mail?!!await ok(s.rpc('er_admin')):false;l.nyheder=l.mail?!!await ok(s.rpc('faar_nyheder')):false},
+    async start(f){ny=f;await hentAlt()},
+    sendKode:mail=>ok(s.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true}})),
+    bekraeft:(mail,kode)=>ok(s.auth.verifyOtp({email:mail,token:kode,type:'email'})),
+    logUd:()=>ok(s.auth.signOut()),saetNyheder:til=>ok(s.rpc('saet_nyheder',{til})),
+    afmeld:kode=>ok(s.functions.invoke('nyhedsmail',{body:{afmeld:kode}})),
+    async gem(id,felter,blob){let billede,g;if(blob){billede=crypto.randomUUID()+'.jpg';await ok(spand.upload(billede,blob,{contentType:'image/jpeg'}))}
+      if(id){g=billede&&egne.find(v=>v.id===id)?.raa.billede;await ok(s.from('malerier').update({...felter,...(billede&&{billede})}).eq('id',id))}else id=(await ok(s.from('malerier').insert({...felter,billede}).select('id').single())).id;
+      if(g)await spand.remove([g]);await hentAlt();return id},
+    async ret(id,f){await ok(s.from('malerier').update(f).eq('id',id));await hentAlt()},
+    async slet(v){await ok(s.from('malerier').delete().eq('id',v.id));await spand.remove([v.billede]);await hentAlt()},
+    async eksempler(til){await ok(s.from('indstillinger').upsert({id:1,eksempler:til}));await hentAlt()},
+    sendMail:async id=>(await ok(s.functions.invoke('nyhedsmail',{body:{maleri:id}}))).sendt};
+  await l.hvem();return l;
+}
+
+let retter=null,billede=null;
+function tegnKonto(){
+  const l=lager,inde=!!l.mail||l.ejer;
+  $('aabn-konto').hidden=!l.kunder&&!l.ejer;$('aabn-konto').textContent=l.ejer?'Læg billede op':inde?'Min konto':'Log ind';$('nyheder').hidden=!l.kunder||inde;
+  $('konto-t').textContent=l.ejer?'Din butik':inde?'Min konto':'Log ind';
+  $('login').hidden=inde;$('kode').hidden=true;$('inde').hidden=!l.mail;$('hvem').textContent=`Du er logget ind som ${l.mail}.`;$('nyheder-til').checked=!!l.nyheder;
+  $('ejer').hidden=!l.ejer;$('m-send-l').hidden=!l.kunder||!!retter;$('eksempler').checked=visEks;
+  $('ejer-note').textContent=l.kunder?'':'Kun du kan se det her panel. Kundernes login og nyhedsmails bliver tændt, når siden ligger på sit eget domæne.';
+  if(l.ejer)tegnEgne();
+}
+function tegnEgne(){
+  $('eksempler').checked=visEks;$('emne-liste').innerHTML=[...new Set(alle().map(v=>v.emne))].map(e=>`<option>${e}</option>`).join('');
+  $('egne').innerHTML=egne.map(v=>`<div class="l"><img src="${src(v)}" alt=""><div><strong>${v.t}</strong><br>${maal(v)}<br><button type="button" data-ret="${v.id}" aria-label="Ret ${v.t}">Ret</button><button type="button" data-solgt="${v.id}">${v.solgt?'Sæt til salg':'Markér solgt'}</button><button type="button" data-slet="${v.id}" aria-label="Slet ${v.t}">Slet</button></div><strong>${v.solgt?'Solgt':kr(v.pris)}</strong></div>`).join('')||'<p>Du har ikke lagt nogen op endnu.</p>';
+}
+const visFil=(url,a)=>{$('fil-vis').hidden=!url;$('fil-t').hidden=!!url;if(url){$('fil-vis').style.cssText=`--ri:url(img/ramme-${$('m-f').value}.webp);--a:${a}`;$('fil-vis').dataset.a=a;$('fil-vis').firstElementChild.src=url}};
+function nulstil(){retter=null;billede=null;$('maleri').reset();visFil();$('maleri-t').textContent='Læg et maleri op';$('m-gem').textContent='Læg op';$('m-fortryd').hidden=true;$('m-send-l').hidden=!lager.kunder}
+/* billedet skaleres ned i browseren, så store fotos fra telefonen også kan lægges op */
+async function tagFil(f){
+  if(!f)return;besked();
+  try{const i=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);
+    billede=await new Promise((j,n)=>c.toBlob(b=>b?j(b):n(Error('toBlob')),'image/jpeg',.88));visFil(URL.createObjectURL(billede),c.width/c.height)}
+  catch(e){console.error(e);billede=null;visFil();besked('Billedet kunne ikke læses. Gem det som JPG eller PNG, og prøv igen.',true)}
+}
+$('aabn-konto').onclick=()=>{besked();$('konto').showModal()};
+$('login').onsubmit=e=>{e.preventDefault();const m=$('login-mail').value.trim();udfoer(e.submitter,async()=>{await lager.sendKode(m);$('login').hidden=true;$('kode').hidden=false;$('kode-t').textContent=`Vi har sendt en kode til ${m}.`;$('login-kode').focus()},'Koden kunne ikke sendes. Tjek mailadressen, og prøv igen om lidt.')};
+$('kode').onsubmit=e=>{e.preventDefault();udfoer(e.submitter,async()=>{await lager.bekraeft($('login-mail').value.trim(),$('login-kode').value.trim());await lager.hvem();$('login-kode').value='';tegnKonto();$('nyheder-til').focus()},'Koden passer ikke, eller den er udløbet. Få en ny kode, og prøv igen.')};
+$('ny-mail').onclick=()=>{besked();$('kode').hidden=true;$('login').hidden=false};
+$('log-ud').onclick=e=>udfoer(e.target,async()=>{await lager.logUd();await lager.hvem();tegnKonto()},'Du blev ikke logget ud. Prøv igen.');
+$('nyheder-til').onchange=e=>{const til=e.target.checked;udfoer(e.target,async()=>{try{await lager.saetNyheder(til)}catch(x){e.target.checked=!til;throw x}lager.nyheder=til;besked(til?'Du får en mail, når der kommer nye malerier.':'Du får ikke flere mails om nye malerier.')},'Dit valg blev ikke gemt. Prøv igen.')};
+$('eksempler').onchange=e=>{const til=e.target.checked;udfoer(e.target,()=>lager.eksempler(til),'Dit valg blev ikke gemt. Prøv igen.')};
+$('fil').onchange=e=>tagFil(e.target.files[0]);
+for(const t of['dragover','dragleave','drop'])$('fil-felt').addEventListener(t,e=>{e.preventDefault();$('fil-felt').classList.toggle('over',t==='dragover');if(t==='drop')tagFil(e.dataTransfer.files[0])});
+$('m-f').onchange=()=>{if(!$('fil-vis').hidden)$('fil-vis').style.setProperty('--ri',`url(img/ramme-${$('m-f').value}.webp)`)};
+/* foreslå det andet mål ud fra billedets form */
+for(const [a,b,f] of[['m-b','m-h',(x,r)=>x/r],['m-h','m-b',(x,r)=>x*r]])$(a).onchange=()=>{const r=+$('fil-vis').dataset.a;if(r&&!$('fil-vis').hidden&&!$(b).value&&+$(a).value)$(b).value=Math.round(f(+$(a).value,r))};
+$('m-fortryd').onclick=()=>{besked();nulstil()};
+$('maleri').onsubmit=e=>{e.preventDefault();const id=retter,v=i=>$(i).value.trim();udfoer($('m-gem'),async()=>{
+  if(!id&&!billede)throw{vis:'Vælg et billede først.'};
+  const send=!id&&lager.kunder&&$('m-send').checked,nyId=await lager.gem(id,{t:v('m-t'),b:+v('m-b'),h:+v('m-h'),pris:+v('m-pris'),f:v('m-f'),tek:v('m-tek'),emne:v('m-emne'),alt:v('m-alt')},billede);
+  const t=v('m-t');nulstil();besked(id?`${t} er rettet.`:`${t} er lagt op.`);
+  if(send)try{const n=await lager.sendMail(nyId);besked(`${t} er lagt op, og ${n} ${n===1?'mail':'mails'} er sendt.`)}catch(x){console.error(x);besked(`${t} er lagt op, men mailen kunne ikke sendes.`,true)}
+},'Maleriet blev ikke gemt. Prøv igen.')};
+$('egne').onclick=e=>{const k=e.target.closest('button');if(!k)return;const d=k.dataset,v=egne.find(x=>x.id===(d.ret||d.solgt||d.slet));if(!v)return;
+  if(d.ret){besked();retter=v.id;billede=null;const r=v.raa;for(const n of['t','b','h','pris','f','tek','emne','alt'])$('m-'+n).value=r[n];visFil(v.raa.url,v.b/v.h);$('maleri-t').textContent='Ret maleriet';$('m-gem').textContent='Gem rettelsen';$('m-fortryd').hidden=false;$('m-send-l').hidden=true;$('maleri-t').scrollIntoView();$('m-t').focus({preventScroll:true})}
+  if(d.solgt)udfoer(k,()=>lager.ret(v.id,{solgt:!v.solgt}),'Ændringen blev ikke gemt. Prøv igen.');
+  if(d.slet){if(k.dataset.sikker)udfoer(k,async()=>{await lager.slet(v.raa);if(retter===v.id)nulstil()},'Maleriet blev ikke slettet. Prøv igen.');else{k.dataset.sikker=1;k.textContent='Slet for altid?'}}
+};
+tegnAlt();
+(async()=>{
+  try{lager=SUPABASE.url?await supabaseLager():window.claude?.use?await claudeLager():null}catch(e){console.error(e)}
+  if(!lager)return;tegnKonto();
+  try{await lager.start(m=>{egne=m.map(rens);tegnAlt()})}catch(e){console.error(e)}
+  const k=lager.kunder&&new URLSearchParams(location.search).get('afmeld');
+  if(k){history.replaceState(null,'',location.pathname);$('konto').showModal();try{await lager.afmeld(k);besked('Du er afmeldt og får ikke flere mails om nye malerier.')}catch(e){console.error(e);besked('Afmeldingen lykkedes ikke. Log ind, og slå mails fra her.',true)}}
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-live]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

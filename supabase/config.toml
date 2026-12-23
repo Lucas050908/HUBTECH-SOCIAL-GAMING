@@ -1,0 +1,2 @@
+[functions.nyhedsmail]
+verify_jwt = false
