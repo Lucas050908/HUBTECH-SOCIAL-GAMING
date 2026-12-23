@@ -2,9 +2,9 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<title>Garage Galleriet – Originale malerier</title>
+<title>Garage Galleriet – Kunst og inspiration</title>
 <link rel="icon" type="image/svg+xml" href="img/garage-galleriet.svg">
-<meta name="claude:search" content="En dansk webshop for originale, håndmalede malerier med Garage Galleriets monogram som logo. Besøgende ser billederne hænge i et fotorealistisk galleri med en varm cremefarvet væg, filtrerer og sorterer dem, prøver dem over en sofa i en solbeskinnet stue, zoomer ind på malingen, lægger dem i kurven og laver en bestilling. Ejeren kan lægge nye malerier op, rette dem og markere dem som solgt. Også kaldet kunstgalleri, kunstbutik, online art shop eller maleri-hjemmeside.">
+<meta name="claude:search" content="En dansk gallerihjemmeside med AI-genererede inspirationsmotiver, indtil de originale malerier er tilføjet, med Garage Galleriets monogram som logo. Besøgende ser billederne hænge i et fotorealistisk galleri med en varm cremefarvet væg, filtrerer og sorterer dem, prøver dem over en sofa i en solbeskinnet stue, zoomer ind på malingen, lægger dem i kurven og laver en bestilling. Ejeren kan lægge nye malerier op, rette dem og markere dem som solgt. Også kaldet kunstgalleri, kunstbutik, online art shop eller maleri-hjemmeside.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
 <style>
@@ -73,8 +73,8 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 <main id="top">
 <section class="hero"><div class="in">
   <div class="ord">
-    <h1>Originale malerier til din væg</h1>
-    <p>Alle billeder er malet i hånden, og der findes kun ét af hvert.</p>
+    <h1>Kunst og inspiration til din væg</h1>
+    <p>Velkommen til Garage Galleriet. Se vores midlertidige AI-genererede inspirationsmotiver, mens vi gør de originale malerier klar.</p>
     <div><a class="b" href="#malerier">Se malerierne</a><a class="b alt" href="#vaeg">Prøv på væggen</a></div>
   </div>
   <div class="hang" id="hang"></div>
@@ -95,13 +95,13 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .v{flex:var(--a) 1 calc(var(--a)*var(--hoejde));max-width:calc(var(--a)*340px);--hoejde:25cqi;display:flex;flex-direction:column}
 .v .bil{padding:0;border:0;background:none;display:block;width:100%;aspect-ratio:var(--a);transition:transform .2s}.v .bil{position:relative}.v .bil .ram{position:absolute;inset:0;font-size:11px}.v .bil:hover{transform:translateY(-4px)}
 .v h3{font-size:19px;line-height:1.2;margin-top:28px}.v p{color:var(--soft);font-size:15px}
-.v .pris{color:var(--ink);font-size:23px;font-weight:700;line-height:1.3;margin:4px 0 12px;white-space:nowrap}
+.v .pris{color:var(--ink);font-size:clamp(15px,2vw,23px);font-weight:700;line-height:1.3;margin:4px 0 12px;overflow-wrap:anywhere}
 .v .b{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 16px}
 @container(min-width:820px){.v{--hoejde:20cqi}}
 @media(max-width:600px){.vaerker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;align-items:end;--r:7px}.v{max-width:none}.v .b{align-self:stretch;padding:8px}.valg label{margin-left:0}.v h3{font-size:17px}}
 </style>
 <section class="band" id="malerier"><div class="in">
-  <div class="hoved"><div><h2>Malerierne</h2><p>Billeder, priser og fragt er eksempler, indtil butikkens egne er sat ind.</p></div></div>
+  <div class="hoved"><div><h2>Malerierne</h2><p>De viste AI-genererede illustrationer er midlertidige eksempler og ikke fysiske malerier til salg. De erstattes med galleriets egne værker.</p></div></div>
   <div class="valg"><span id="emner" style="display:contents"></span>
     <label for="sorter">Sortér <select id="sorter"><option value="nyt">Nyeste først</option><option value="lav">Laveste pris</option><option value="hoej">Højeste pris</option><option value="stor">Største først</option></select></label></div>
   <div class="vaerker" id="vaerker"></div>
@@ -136,10 +136,10 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 </section>
 
 <style>
-.naer{padding:0 max(5vw,16px);min-height:clamp(380px,42vw,640px);display:flex;align-items:flex-end;background:var(--dark) url(img/naerbillede.jpg) 50% 50%/cover}
+.naer{padding:0 max(5vw,16px);min-height:clamp(380px,42vw,640px);display:flex;align-items:flex-end;background:var(--dark) 50% 50%/cover}
 .naer .in{width:100%}.naer .in>div{background:var(--wall);color:var(--ink);width:min(440px,100%);padding:clamp(24px,3vw,40px)}.naer p{margin:12px 0 20px;font-size:18px}
 </style>
-<section class="naer"><div class="in"><div><h2>Gå helt tæt på</h2><p>Åbn et maleri, og klik på det for at se penselstrøgene.</p><button class="b" type="button" id="naer-k"></button></div></div></section>
+<section class="naer"><div class="in"><div><h2>Gå helt tæt på</h2><p>Åbn et billede, og klik på det for at se detaljerne.</p><button class="b" type="button" id="naer-k"></button></div></div></section>
 
 <style>
 .trin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin:34px 0 clamp(40px,5vw,64px)}
@@ -276,14 +276,118 @@ const SUPABASE={url:'',noegle:''};
 const FRAGT=[[60,'Længste side op til 60 cm',95],[100,'Længste side op til 100 cm',245],[999,'Større billeder',495]];
 /* b og h er bredde og højde i cm. solgt:true viser billedet som solgt. */
 const EKSEMPLER=[
- {id:'vesterhav',t:'Vesterhav i blæst',b:120,h:80,pris:7800,tek:'Olie på lærred',ramme:'Hvid svæveramme',f:'hvid',emne:'Kyst',alt:'Bølge der bryder mod en sandstrand under lyse skyer'},
- {id:'rapsmark',t:'Rapsmark i maj',b:100,h:70,pris:6200,tek:'Olie på lærred',ramme:'Egetræ',f:'eg',emne:'Landskab',alt:'Gul rapsmark med hjulspor op mod en gård med rødt tag'},
- {id:'citroner',t:'Fire citroner',b:50,h:40,pris:1900,tek:'Akryl på lærred',ramme:'Sort liste',f:'sort',emne:'Stilleben',alt:'Citroner på et hvidt fad på en blåternet dug'},
- {id:'tulipaner',t:'Tulipaner i grøn vase',b:50,h:70,pris:2800,tek:'Akryl på lærred',ramme:'Egetræ',f:'eg',emne:'Stilleben',alt:'Røde, orange, gule og lilla tulipaner i en grøn vase'},
- {id:'havnen',t:'Havnen før regn',b:80,h:60,pris:4200,tek:'Olie på lærred',ramme:'Sort liste',f:'sort',emne:'Kyst',alt:'To fiskekuttere foran en række farvede huse under mørke skyer'},
- {id:'buer',t:'To buer og en sol',b:110,h:140,pris:11500,tek:'Akryl på lærred',ramme:'Hvid svæveramme',f:'hvid',emne:'Abstrakt',alt:'Abstrakt maleri med en blå og en grøn bue og en gul cirkel'},
- {id:'birke',t:'Birke i november',b:60,h:90,pris:4600,tek:'Olie på lærred',ramme:'Hvid svæveramme',f:'hvid',emne:'Landskab',alt:'Tre hvide birkestammer foran orange efterårsløv'},
- {id:'regnfrakke',t:'Gul regnfrakke',b:42,h:52,pris:2200,tek:'Olie på plade',ramme:'Hvid svæveramme',f:'hvid',emne:'Kyst',solgt:true,alt:'Person i gul regnfrakke set bagfra ved havet'}
+  {
+    "id": "demo-tidevand",
+    "t": "Stille tidevand",
+    "b": 120,
+    "h": 80,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Hvid svæveramme (eksempel)",
+    "f": "hvid",
+    "emne": "Landskab",
+    "alt": "Abstrakte kystlinjer i støvet blå, sand og creme",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20800%22%20width%3D%221200%22%20height%3D%22800%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2212%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2222%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e9dfcc%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Cpath%20fill%3D%22%23ad9c84%22%20d%3D%22M0%20335%20Q220%20220%20450%20310%20T1200%20270%20V800%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23607b83%22%20d%3D%22M0%20385%20Q260%20210%20590%20384%20T1200%20328%20V800%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23344e5b%22%20d%3D%22M0%20470%20Q300%20330%20550%20490%20T1200%20425%20V800%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23a2b3ad%22%20d%3D%22M0%20588%20Q280%20485%20580%20585%20T1200%20530%20V800%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23d2c0a3%22%20d%3D%22M0%20675%20Q310%20560%20670%20675%20T1200%20630%20V800%20H0Z%22%2F%3E%3Ccircle%20cx%3D%22920%22%20cy%3D%22158%22%20r%3D%2277%22%20fill%3D%22%23c18c67%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M0%20426%20Q260%20250%20590%20425%20T1200%20375%22%20stroke%3D%22%23f1e7d6%22%20stroke-width%3D%228%22%20fill%3D%22none%22%20opacity%3D%22.75%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-ler",
+    "t": "Ler og lys",
+    "b": 100,
+    "h": 70,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Egetræ (eksempel)",
+    "f": "eg",
+    "emne": "Abstrakt",
+    "alt": "Store organiske former i terrakotta, sortbrun og elfenben",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20700%22%20width%3D%221000%22%20height%3D%22700%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2213%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2223%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e8d8c0%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Cpath%20fill%3D%22%23ad6448%22%20d%3D%22M0%20100%20Q380%20-20%20470%20250%20T220%20700%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23d1a37c%22%20d%3D%22M350%20700%20Q240%20400%20495%20230%20T1000%20130%20V700Z%22%2F%3E%3Cpath%20fill%3D%22%23503c32%22%20d%3D%22M615%200%20Q930%2080%20865%20342%20T1000%20600%20V0Z%22%2F%3E%3Cellipse%20cx%3D%22530%22%20cy%3D%22370%22%20rx%3D%22120%22%20ry%3D%22180%22%20transform%3D%22rotate(22%20530%20370)%22%20fill%3D%22%23eee1ce%22%2F%3E%3Cpath%20d%3D%22M215%20565%20Q330%20390%20260%20155%20M720%20100%20Q570%20280%20705%20530%22%20stroke%3D%22%23f9eddb%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-citrus",
+    "t": "Solpletter",
+    "b": 50,
+    "h": 40,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Sort liste (eksempel)",
+    "f": "sort",
+    "emne": "Abstrakt",
+    "alt": "Gule og okkerfarvede cirkler over en mørkeblå flade",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%20400%22%20width%3D%22500%22%20height%3D%22400%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2214%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2224%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23384d58%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Crect%20x%3D%2230%22%20y%3D%2235%22%20width%3D%22440%22%20height%3D%22330%22%20fill%3D%22%2369848a%22%20opacity%3D%22.6%22%2F%3E%3Cpath%20fill%3D%22%23c4b197%22%20d%3D%22M0%20260%20Q140%20210%20250%20280%20T500%20250%20V400%20H0Z%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%22130%22%20r%3D%2276%22%20fill%3D%22%23e1aa48%22%2F%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22185%22%20r%3D%22105%22%20fill%3D%22%23d8c47d%22%2F%3E%3Ccircle%20cx%3D%22414%22%20cy%3D%22100%22%20r%3D%2248%22%20fill%3D%22%23bd7745%22%2F%3E%3Cpath%20d%3D%22M37%20316%20Q180%20273%20350%20339%22%20fill%3D%22none%22%20stroke%3D%22%23efe2c4%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20fill%3D%22%23293d42%22%20d%3D%22M58%20350%20L220%20286%20L186%20400%20H0Z%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-salvie",
+    "t": "Salvie i ro",
+    "b": 50,
+    "h": 70,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Egetræ (eksempel)",
+    "f": "eg",
+    "emne": "Organisk",
+    "alt": "En lodret komposition af stiliserede grønne blade og lyse felter",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20500%20700%22%20width%3D%22500%22%20height%3D%22700%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2215%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2225%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e6e2d2%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Cpath%20fill%3D%22%23a9b29a%22%20d%3D%22M0%200%20H500%20V220%20Q310%20320%200%20210Z%22%2F%3E%3Cpath%20fill%3D%22%23c2a789%22%20d%3D%22M0%20480%20Q240%20320%20500%20510%20V700%20H0Z%22%2F%3E%3Cpath%20d%3D%22M250%20630%20Q200%20420%20268%20135%20M255%20510%20Q110%20450%2080%20350%20M243%20390%20Q365%20290%20412%20172%22%20stroke%3D%22%23334d3c%22%20stroke-width%3D%227%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22%23687f64%22%3E%3Cpath%20d%3D%22M253%20356%20Q89%20329%2094%20185%20Q242%20190%20253%20356Z%22%2F%3E%3Cpath%20d%3D%22M256%20416%20Q410%20397%20443%20268%20Q306%20263%20256%20416Z%22%2F%3E%3Cpath%20d%3D%22M250%20242%20Q180%2094%20295%2040%20Q353%20183%20250%20242Z%22%2F%3E%3Cpath%20d%3D%22M238%20510%20Q80%20528%2044%20407%20Q184%20382%20238%20510Z%22%2F%3E%3Cpath%20d%3D%22M244%20565%20Q365%20577%20420%20457%20Q291%20428%20244%20565Z%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%22105%22%20r%3D%2245%22%20fill%3D%22%23d2a46c%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-skumring",
+    "t": "Stille skumring",
+    "b": 80,
+    "h": 60,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Sort liste (eksempel)",
+    "f": "sort",
+    "emne": "Landskab",
+    "alt": "Lagdelte bakker i gråblå, rustbrun og dyb violet",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%20width%3D%22800%22%20height%3D%22600%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2216%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2226%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23d0b6ab%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Ccircle%20cx%3D%22610%22%20cy%3D%22145%22%20r%3D%2293%22%20fill%3D%22%23edc58e%22%2F%3E%3Cpath%20fill%3D%22%237d777d%22%20d%3D%22M0%20280%20L150%20180%20360%20330%20535%20212%20800%20295%20V600%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23a16f62%22%20d%3D%22M0%20380%20Q200%20250%20410%20390%20T800%20320%20V600%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%234a5362%22%20d%3D%22M0%20430%20Q250%20380%20450%20440%20T800%20385%20V600%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23343a48%22%20d%3D%22M0%20520%20Q300%20390%20540%20500%20T800%20460%20V600%20H0Z%22%2F%3E%3Cpath%20d%3D%22M25%20456%20Q200%20420%20360%20460%22%20stroke%3D%22%23d7a98c%22%20stroke-width%3D%226%22%20fill%3D%22none%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-buer",
+    "t": "Mellemrum",
+    "b": 110,
+    "h": 140,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Hvid svæveramme (eksempel)",
+    "f": "hvid",
+    "emne": "Abstrakt",
+    "alt": "Arkitektoniske buer i sand, brun, sort og støvet rosa",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201100%201400%22%20width%3D%221100%22%20height%3D%221400%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2217%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2227%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23e9dfd0%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Cpath%20fill%3D%22%23ad8973%22%20d%3D%22M85%20130%20H1015%20V1280%20H85Z%22%2F%3E%3Cpath%20fill%3D%22%23d4b8aa%22%20d%3D%22M0%200%20H1100%20V560%20Q550%20710%200%20590Z%22%2F%3E%3Cpath%20fill%3D%22%234f3d37%22%20d%3D%22M185%201400%20V550%20A365%20365%200%200%201%20915%20550%20V1400%20H755%20V550%20A205%20205%200%200%200%20345%20550%20V1400Z%22%2F%3E%3Cpath%20fill%3D%22%23e9ddc9%22%20d%3D%22M345%201400%20V550%20A205%20205%200%200%201%20755%20550%20V1400Z%22%2F%3E%3Ccircle%20cx%3D%22550%22%20cy%3D%22525%22%20r%3D%2294%22%20fill%3D%22%23b76d56%22%2F%3E%3Cpath%20fill%3D%22%239b9985%22%20d%3D%22M345%201050%20H755%20V1400%20H345Z%22%2F%3E%3Cpath%20stroke%3D%22%23f3e5d7%22%20stroke-width%3D%2210%22%20d%3D%22M110%201000%20H990%22%20opacity%3D%22.55%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-linjer",
+    "t": "Spor i sand",
+    "b": 60,
+    "h": 90,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Hvid svæveramme (eksempel)",
+    "f": "hvid",
+    "emne": "Abstrakt",
+    "alt": "Fine kurvede mørke linjer over lyse og varme sandtoner",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%20900%22%20width%3D%22600%22%20height%3D%22900%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2218%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2228%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23d9c7ad%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Cpath%20fill%3D%22%23eee2cd%22%20d%3D%22M0%200%20H600%20V270%20Q350%20390%200%20230Z%22%2F%3E%3Cpath%20fill%3D%22%23b89c7f%22%20d%3D%22M0%20600%20Q250%20420%20600%20610%20V900%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23b77759%22%20d%3D%22M330%20900%20Q200%20650%20370%20510%20T600%20370%20V900Z%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%234d4036%22%20stroke-width%3D%225%22%20opacity%3D%22.86%22%3E%3Cpath%20d%3D%22M-90%20900%20C300%20650%20-110%20260%20280%200%22%2F%3E%3Cpath%20d%3D%22M-68%20900%20C318%20650%20-88%20260%20300%200%22%2F%3E%3Cpath%20d%3D%22M-46%20900%20C336%20650%20-66%20260%20320%200%22%2F%3E%3Cpath%20d%3D%22M-24%20900%20C354%20650%20-44%20260%20340%200%22%2F%3E%3Cpath%20d%3D%22M-2%20900%20C372%20650%20-22%20260%20360%200%22%2F%3E%3Cpath%20d%3D%22M20%20900%20C390%20650%200%20260%20380%200%22%2F%3E%3Cpath%20d%3D%22M42%20900%20C408%20650%2022%20260%20400%200%22%2F%3E%3Cpath%20d%3D%22M64%20900%20C426%20650%2044%20260%20420%200%22%2F%3E%3Cpath%20d%3D%22M86%20900%20C444%20650%2066%20260%20440%200%22%2F%3E%3Cpath%20d%3D%22M108%20900%20C462%20650%2088%20260%20460%200%22%2F%3E%3Cpath%20d%3D%22M130%20900%20C480%20650%20110%20260%20480%200%22%2F%3E%3Cpath%20d%3D%22M152%20900%20C498%20650%20132%20260%20500%200%22%2F%3E%3Cpath%20d%3D%22M174%20900%20C516%20650%20154%20260%20520%200%22%2F%3E%3Cpath%20d%3D%22M196%20900%20C534%20650%20176%20260%20540%200%22%2F%3E%3Cpath%20d%3D%22M218%20900%20C552%20650%20198%20260%20560%200%22%2F%3E%3Cpath%20d%3D%22M240%20900%20C570%20650%20220%20260%20580%200%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22441%22%20cy%3D%22220%22%20r%3D%2265%22%20fill%3D%22%23ede0c6%22%20opacity%3D%22.85%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  },
+  {
+    "id": "demo-regn",
+    "t": "Efter regnen",
+    "b": 42,
+    "h": 52,
+    "pris": 0,
+    "tek": "AI-genereret digital illustration",
+    "ramme": "Hvid svæveramme (eksempel)",
+    "f": "hvid",
+    "emne": "Organisk",
+    "alt": "Bløde blågrønne og olivenfarvede felter med fine lyse strøg",
+    "demo": true,
+    "url": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%20520%22%20width%3D%22420%22%20height%3D%22520%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.48%22%20numOctaves%3D%223%22%20seed%3D%2219%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22rough%22%20x%3D%22-4%25%22%20y%3D%22-4%25%22%20width%3D%22108%25%22%20height%3D%22108%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.023%22%20numOctaves%3D%222%22%20seed%3D%2229%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%228%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23adbaad%22%2F%3E%3Cg%20filter%3D%22url(%23rough)%22%3E%3Cpath%20fill%3D%22%236d8b8b%22%20d%3D%22M0%200%20H420%20V190%20Q270%20260%200%20170Z%22%2F%3E%3Cpath%20fill%3D%22%2340595b%22%20d%3D%22M0%20245%20Q180%2090%20420%20245%20V520%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%239b9e76%22%20d%3D%22M0%20340%20Q160%20210%20420%20390%20V520%20H0Z%22%2F%3E%3Cpath%20fill%3D%22%23d4cbb0%22%20d%3D%22M0%20435%20Q260%20330%20420%20450%20V520%20H0Z%22%2F%3E%3Cg%20stroke%3D%22%23e9e3ce%22%20stroke-width%3D%222.5%22%20opacity%3D%22.7%22%3E%3Cpath%20d%3D%22M0%2030%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M53%2059%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M106%2088%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M159%20117%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M212%20146%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M265%20175%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M318%20204%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M371%20233%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M4%20262%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M57%20291%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M110%2040%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M163%2069%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M216%2098%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M269%20127%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M322%20156%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M375%20185%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M8%20214%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M61%20243%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M114%20272%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M167%20301%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M220%2050%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M273%2079%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M326%20108%20l-13%2048%22%2F%3E%3Cpath%20d%3D%22M379%20137%20l-13%2048%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M40%20405%20Q210%20338%20385%20407%22%20stroke%3D%22%23ece0cc%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23grain)%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E"
+  }
 ];
 const VAEGGE=[['Støvet rosa','#e7b3a8'],['Kridhvid','#f3efe8'],['Gul okker','#e9b63a'],['Salviegrøn','#9fb29a'],['Duegrå','#8d99a8'],['Aubergine','#6a3f63']];
 /* ---------------------------------------------------------------- */
@@ -296,7 +400,7 @@ const rens=v=>({id:String(v.id).replace(/[^\w-]/g,''),t:esc(v.t),alt:esc(v.alt),
 const alle=()=>[...egne,...(visEks?EKSEMPLER:[])];
 const kr=n=>n.toLocaleString('da-DK')+' kr.',maal=v=>`${v.b} × ${v.h} cm`,find=id=>alle().find(v=>v.id===id),src=v=>v.url||`img/${v.id}.jpg`,
   ram=(v,alt=v.alt,st='')=>`<span class="ram" style="--ri:url(img/ramme-${v.f}.webp);${st}"><img src="${src(v)}" alt="${alt}"></span>`;
-let kurv=[],emne='Alle',valgt='vesterhav',farve=0;
+let kurv=[],emne='Alle',valgt='demo-tidevand',farve=0;
 try{kurv=JSON.parse(localStorage.getItem('kurv')||'[]').filter(i=>typeof i==='string')}catch{}
 
 document.querySelectorAll('[data-navn]').forEach(e=>e.textContent=BUTIK.navn);
@@ -305,22 +409,22 @@ $('kontaktliste').innerHTML=[['Mail','mail'],['Telefon','telefon'],['Atelier','a
 $('fragt').innerHTML=[...FRAGT.map(f=>[f[1],f[2]]),['Afhentning i atelieret',0]].map(([n,p])=>`<li><span>${n}</span><b>${p?kr(p):'Gratis'}</b></li>`).join('');
 
 /* Hængningen i toppen: pladser [x, y, bredde, højde] i cm på 196 × 145 cm, de største først */
-const PLADSER=[[0,0,120,80],[134,8,50,70],[56,92,80,60],[2,92,42,52],[146,92,50,40]],FORREST=['vesterhav','tulipaner','havnen','regnfrakke','citroner'];
+const PLADSER=[[0,0,120,80],[134,8,50,70],[56,92,80,60],[2,92,42,52],[146,92,50,40]],FORREST=['demo-tidevand','demo-salvie','demo-skumring','demo-regn','demo-citrus'];
 function haeng(){
   const v=[...egne,...(visEks?FORREST.map(i=>EKSEMPLER.find(e=>e.id===i)):[])].slice(0,5).sort((a,b)=>a.b/a.h-b.b/b.h);
   const p=PLADSER.slice(0,v.length).sort((a,b)=>a[2]/a[3]-b[2]/b[3]);
   $('hang').innerHTML=v.map((v,i)=>{const [x,y,B,H]=p[i],a=v.b/v.h,w=Math.min(B,H*a),h=w/a;
     return `<button type="button" data-vis="${v.id}" aria-label="Se ${v.t}" style="left:${(x+(B-w)/2)/1.96}%;top:${(y+(H-h)/2)/1.45}%;width:${w/1.96}%">${ram(v,v.alt,`aspect-ratio:${a}`)}</button>`}).join('');
-  const n=alle()[0];$('naer-k').hidden=!n;if(n){$('naer-k').dataset.vis=n.id;$('naer-k').innerHTML='Åbn '+n.t}
+  const n=alle()[0];document.querySelector('.naer').style.backgroundImage=n?`url("${src(n)}")`:'none';$('naer-k').hidden=!n;if(n){$('naer-k').dataset.vis=n.id;$('naer-k').innerHTML='Åbn '+n.t}
 }
 
-const knap=v=>v.solgt?'<button class="b" type="button" disabled>Solgt</button>':`<button class="b" type="button" data-laeg="${v.id}" aria-label="${kurv.includes(v.id)?'Se kurven med':'Læg i kurv:'} ${v.t}">${kurv.includes(v.id)?'Se kurven':'Læg i kurv'}</button>`;
+const knap=v=>v.demo?`<button class="b alt" type="button" data-vis="${v.id}">Se illustration</button>`:v.solgt?'<button class="b" type="button" disabled>Solgt</button>':`<button class="b" type="button" data-laeg="${v.id}" aria-label="${kurv.includes(v.id)?'Se kurven med':'Læg i kurv:'} ${v.t}">${kurv.includes(v.id)?'Se kurven':'Læg i kurv'}</button>`;
 
 function galleri(){
   if(emne!=='Alle'&&!alle().some(v=>v.emne===emne))emne='Alle';
   const s=$('sorter').value,o={nyt:()=>0,lav:(a,b)=>a.pris-b.pris,hoej:(a,b)=>b.pris-a.pris,stor:(a,b)=>b.b*b.h-a.b*a.h}[s];
   $('emner').innerHTML=['Alle',...new Set(alle().map(v=>v.emne))].map(e=>`<button type="button" data-emne="${e}" aria-pressed="${e===emne}">${e}</button>`).join('');
-  $('vaerker').innerHTML=alle().filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${maal(v)}</p><p class="pris">${kr(v.pris)}</p>${knap(v)}</article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
+  $('vaerker').innerHTML=alle().filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${v.demo?'Eksempelmål: ':''}${maal(v)}</p><p class="pris">${v.demo?'AI-eksempel · ikke til salg':kr(v.pris)}</p>${knap(v)}</article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
 }
 function rum(){
   const v=find(valgt)||alle()[0],[n,k]=VAEGGE[farve],cy=v?Math.max(158,108+v.h/2):0;
@@ -332,15 +436,15 @@ function rum(){
   const top=(336-63-cy)/3.36;
   $('s-mal').innerHTML=ram(v,v.t+' på væggen',`left:50%;top:${top}%;width:${(v.b+4.4)/4.2}%;aspect-ratio:${v.b+4.4}/${v.h+4.4}`);
   $('maal').textContent=maal(v);$('maal').style.cssText=`left:50%;top:calc(${top+(v.h/2+2.2)/3.36}% + 12px)`;
-  $('nu-t').innerHTML=v.t;$('nu-m').textContent=`${maal(v)}, ${kr(v.pris)}`;
-  const b=$('nu-k');b.disabled=!!v.solgt;b.dataset.laeg=v.id;b.textContent=v.solgt?'Solgt':kurv.includes(v.id)?'Se kurven':'Læg i kurv';
+  $('nu-t').innerHTML=v.t;$('nu-m').textContent=v.demo?`Eksempelmål: ${maal(v)} · Ikke til salg`:`${maal(v)}, ${kr(v.pris)}`;
+  const b=$('nu-k');b.disabled=!!(v.solgt||v.demo);b.dataset.laeg=v.id;b.textContent=v.demo?'Ikke til salg':v.solgt?'Solgt':kurv.includes(v.id)?'Se kurven':'Læg i kurv';
 }
 function visVaerk(id){
   const v=find(id);
-  $('vis-i').innerHTML=`<div class="flade"><span class="ram" style="--ri:url(img/ramme-${v.f}.webp);--a:${v.b/v.h}"><button class="zoom" type="button" aria-pressed="false" aria-label="Zoom ind på ${v.t}"><img src="${src(v)}" alt="${v.alt}"></button></span></div><div class="t"><h2 id="vis-t">${v.t}</h2><dl><dt>Størrelse</dt><dd>${maal(v)}</dd><dt>Teknik</dt><dd>${v.tek}</dd><dt>Ramme</dt><dd>${v.ramme}</dd></dl><p>Originalt maleri. Der findes kun dette ene.</p><p class="pris">${kr(v.pris)}</p>${knap(v)}<button class="b alt" type="button" data-proev="${id}">Prøv på væggen</button></div>`;
+  $('vis-i').innerHTML=`<div class="flade"><span class="ram" style="--ri:url(img/ramme-${v.f}.webp);--a:${v.b/v.h}"><button class="zoom" type="button" aria-pressed="false" aria-label="Zoom ind på ${v.t}"><img src="${src(v)}" alt="${v.alt}"></button></span></div><div class="t"><h2 id="vis-t">${v.t}</h2><dl><dt>${v.demo?'Eksempelmål':'Størrelse'}</dt><dd>${maal(v)}</dd><dt>Teknik</dt><dd>${v.tek}</dd><dt>Ramme</dt><dd>${v.ramme}</dd></dl><p>${v.demo?'AI-genereret, original digital illustration til inspiration. Ikke et fysisk maleri til salg.':'Originalt maleri. Der findes kun dette ene.'}</p><p class="pris">${v.demo?'Ikke til salg':kr(v.pris)}</p>${v.demo?'':knap(v)}<button class="b alt" type="button" data-proev="${id}">Prøv på væggen</button></div>`;
   if(!$('vis').open)$('vis').showModal();
 }
-const varer=()=>kurv.map(find).filter(v=>v&&!v.solgt),hent=()=>$('lev-hent').checked;
+const varer=()=>kurv.map(find).filter(v=>v&&!v.solgt&&!v.demo),hent=()=>$('lev-hent').checked;
 /* Billederne sendes samlet, så fragten følger det største. */
 const fragt=()=>{if(hent()||!varer().length)return 0;const m=Math.max(...varer().map(v=>Math.max(v.b,v.h)));return FRAGT.find(f=>m<=f[0])[2]};
 const total=()=>varer().reduce((s,v)=>s+v.pris,0)+fragt();
@@ -363,7 +467,7 @@ document.addEventListener('click',e=>{
   if('luk'in d)$('kurv').close();
   if('konto'in d)$('konto').showModal();
   if(d.vis)visVaerk(d.vis);
-  if(d.laeg){if(!kurv.includes(d.laeg)){kurv.push(d.laeg);gem()}aabn()}
+  if(d.laeg&&find(d.laeg)&&!find(d.laeg).demo&&!find(d.laeg).solgt){if(!kurv.includes(d.laeg)){kurv.push(d.laeg);gem()}aabn()}
   if(d.fjern){kurv=kurv.filter(i=>i!==d.fjern);gem()}
   if(d.emne){emne=d.emne;galleri();document.querySelector('[data-emne][aria-pressed=true]').focus()}
   if(d.rum){valgt=d.rum;rum();document.querySelector('[data-rum][aria-pressed=true]').focus({preventScroll:true})}
