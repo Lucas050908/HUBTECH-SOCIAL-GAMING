@@ -37,6 +37,33 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 @media(max-width:480px){.logo{font-size:17px;gap:7px}.logo .n{width:46px;height:46px}.kurv{padding-inline:10px}}
 </style>
+<style>
+/* Garage Galleriet: motion and gallery extensions */
+@keyframes gg-logo-in{from{opacity:0;transform:translateY(7px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes gg-reveal{from{opacity:.55;transform:translateY(14px)}to{opacity:1;transform:none}}
+.logo .n{animation:gg-logo-in .85s cubic-bezier(.2,.8,.2,1) both}
+.logo span{animation:gg-logo-in .7s .12s both}
+.gg-reveal-now{animation:gg-reveal .65s cubic-bezier(.2,.8,.2,1) both}
+#solgte{background:var(--wall);border-block:1px solid var(--line)}
+#solgte .vaerker{margin-top:30px}
+#solgte .v .pris{font-size:16px;font-weight:600}
+#solgte-tom{margin-top:24px;color:var(--soft)}
+.gg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gg-share{display:inline-flex;align-items:center;gap:8px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;font:inherit;cursor:pointer}
+.gg-share:hover{border-color:currentColor}
+.gg-share svg{flex:none}
+.gg-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:6px;max-width:90vw;box-shadow:0 6px 24px #0003}
+.gg-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gg-admin-grid div{background:var(--wall);border:1px solid var(--line);padding:12px;border-radius:5px}
+.gg-admin-grid strong{display:block;font-size:23px;overflow-wrap:anywhere}
+.gg-admin-grid small{display:block;color:var(--soft)}
+#gg-admin-tools{display:grid;gap:10px}
+#gg-admin-search{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+#gg-admin-count{color:var(--soft);font-size:14px}
+#gg-news-note{font-size:15px;opacity:.92}
+@media(max-width:480px){.gg-actions>*{width:100%}}
+@media(prefers-reduced-motion:reduce){.gg-reveal-now,.logo .n,.logo span{animation:none!important;transform:none!important;opacity:1!important}}
+</style>
 </head>
 <body>
 
@@ -51,7 +78,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 </style>
 <header class="top"><div class="in">
   <a class="logo" href="#top" id="logo"><img class="n" id="n" src="img/garage-galleriet.svg" alt="" width="64" height="64"><span data-navn>Garage Galleriet</span></a>
-  <nav aria-label="Sider"><a href="#malerier">Malerier</a><a href="#vaeg">Prøv på væggen</a><a href="#koeb">Sådan køber du</a><a href="#kontakt">Kontakt</a></nav>
+  <nav aria-label="Sider"><a href="#malerier">Malerier</a><a href="#solgte">Solgte værker</a><a href="#vaeg">Prøv på væggen</a><a href="#koeb">Sådan køber du</a><a href="#kontakt">Kontakt</a></nav>
   <button class="kurv let" id="aabn-konto" type="button" hidden>Log ind</button>
   <button class="kurv" id="aabn-kurv" type="button">Kurv <span id="antal">0</span></button>
 </div></header>
@@ -148,6 +175,11 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .fragt li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}.fragt ul{list-style:none;margin:0;padding:0}.fragt b{font-size:22px;white-space:nowrap}
 @media(max-width:760px){.trin,.fragt{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="band" id="solgte"><div class="in">
+  <div class="hoved"><div><h2>Tidligere solgte malerier</h2><p>Et arkiv over Garage Galleriets værker, der har fundet et nyt hjem.</p></div></div>
+  <div class="vaerker" id="solgte-vaerker"></div>
+  <p id="solgte-tom">Der er endnu ingen solgte værker i arkivet.</p>
+</div></section>
 <section class="band" id="koeb"><div class="in">
   <h2>Sådan køber du</h2>
   <div class="trin">
@@ -165,7 +197,7 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .nyt{background:var(--field);color:var(--on)}.nyt .in{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:24px clamp(24px,5vw,72px);align-items:end}.nyt p{font-size:18px;margin-top:14px;max-width:34em}.nyt .b{background:var(--sun);color:var(--dark);justify-self:start}
 @media(max-width:760px){.nyt .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="nyt band" id="nyheder" hidden><div class="in"><div><h2>Se de nye billeder først</h2><p>Log ind med din mail, så skriver vi til dig, når der kommer et nyt maleri. Du kan altid slå det fra igen.</p></div><button class="b" type="button" data-konto>Få mails om nye billeder</button></div></section>
+<section class="nyt band" id="nyheder"><div class="in"><div><h2>Se de nye billeder først</h2><p>Få en mail, når Garage Galleriet udgiver et nyt maleri. Du kan til enhver tid afmelde dig.</p><p id="gg-news-note">Mailtilmelding er ikke åbnet endnu. Følg med på Instagram imens.</p></div><div class="gg-actions"><button class="b" type="button" data-konto id="gg-news-button" hidden>Få mails om nye billeder</button><a class="b alt" href="https://www.instagram.com/garage_galleriet/" target="_blank" rel="noopener noreferrer">Følg på Instagram</a></div></div></section>
 </main>
 
 <style>
@@ -249,6 +281,10 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}legend{font-weight:600
     <label class="t" for="nyheder-til"><input type="checkbox" id="nyheder-til" data-live>Send mig en mail, når der kommer nye malerier. Jeg kan slå det fra her eller i hver mail.</label>
     <button class="b alt" type="button" id="log-ud">Log ud</button></div>
   <div id="ejer" hidden style="display:grid;gap:30px">
+    <section><h3>Overblik over galleriet</h3><div class="gg-admin-grid" id="gg-admin-stats"></div>
+      <p style="color:var(--soft);font-size:14px">Værdierne er baseret på værkernes registrerede priser, ikke betalingsdata.</p>
+      <button class="b alt" type="button" id="gg-admin-export">Eksportér værkliste (CSV)</button>
+    </section>
     <section><h3 id="maleri-t">Læg et maleri op</h3>
       <form id="maleri">
         <label id="fil-felt" for="fil"><input type="file" id="fil" accept="image/*"><span id="fil-t">Vælg et billede, eller træk det herind</span><span class="ram" id="fil-vis" hidden><img alt=""></span></label>
@@ -258,11 +294,11 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}legend{font-weight:600
         <div class="par"><label class="f" for="m-tek">Teknik<input type="text" id="m-tek" list="tek-liste" maxlength="60" required></label><label class="f" for="m-emne">Emne<input type="text" id="m-emne" list="emne-liste" maxlength="30" required></label></div>
         <datalist id="tek-liste"><option>Olie på lærred</option><option>Akryl på lærred</option><option>Akvarel på papir</option></datalist><datalist id="emne-liste"></datalist>
         <label class="f" for="m-alt">Hvad ser man på billedet?<input type="text" id="m-alt" maxlength="160" placeholder="Læses højt for blinde" required></label>
-        <label class="t" for="m-send" id="m-send-l"><input type="checkbox" id="m-send">Send en mail til alle, der har sagt ja til nyheder</label>
+        <label class="t" for="m-send" id="m-send-l"><input type="checkbox" id="m-send" checked>Send automatisk en mail til tilmeldte, når værket udgives</label>
         <button class="b" type="submit" id="m-gem">Læg op</button><button class="b alt" type="button" id="m-fortryd" hidden>Fortryd rettelse</button>
       </form></section>
-    <section><h3>Dine malerier</h3><div id="egne"></div><label class="t" for="eksempler"><input type="checkbox" id="eksempler" data-live>Vis eksempelmalerierne på siden</label></section>
-    <p id="ejer-note"></p>
+    <section><h3>Dine malerier</h3><div id="gg-admin-tools"><label class="f" for="gg-admin-search">Søg i værker<input type="search" id="gg-admin-search" placeholder="Titel, teknik eller emne"></label><label class="f" for="gg-admin-filter">Vis<select id="gg-admin-filter"><option value="alle">Alle værker</option><option value="tilsalg">Til salg</option><option value="solgt">Solgte</option><option value="ikkeudsendt">Nyhedsmail ikke registreret</option></select></label><p id="gg-admin-count" aria-live="polite"></p></div><div id="egne"></div><label class="t" for="eksempler"><input type="checkbox" id="eksempler" data-live>Vis eksempelmalerierne på siden</label></section>
+    <p id="ejer-note"></p><p style="font-size:14px;color:var(--soft)">Værker markeret som solgt flyttes automatisk til arkivet. AI-eksempler indgår ikke i salgsstatistikken.</p>
   </div>
 </div></dialog>
 
@@ -411,20 +447,36 @@ $('fragt').innerHTML=[...FRAGT.map(f=>[f[1],f[2]]),['Afhentning i atelieret',0]]
 /* Hængningen i toppen: pladser [x, y, bredde, højde] i cm på 196 × 145 cm, de største først */
 const PLADSER=[[0,0,120,80],[134,8,50,70],[56,92,80,60],[2,92,42,52],[146,92,50,40]],FORREST=['demo-tidevand','demo-salvie','demo-skumring','demo-regn','demo-citrus'];
 function haeng(){
-  const v=[...egne,...(visEks?FORREST.map(i=>EKSEMPLER.find(e=>e.id===i)):[])].slice(0,5).sort((a,b)=>a.b/a.h-b.b/b.h);
+  const v=[...egne.filter(v=>!v.solgt),...(visEks?FORREST.map(i=>EKSEMPLER.find(e=>e.id===i)):[])].slice(0,5).sort((a,b)=>a.b/a.h-b.b/b.h);
   const p=PLADSER.slice(0,v.length).sort((a,b)=>a[2]/a[3]-b[2]/b[3]);
   $('hang').innerHTML=v.map((v,i)=>{const [x,y,B,H]=p[i],a=v.b/v.h,w=Math.min(B,H*a),h=w/a;
     return `<button type="button" data-vis="${v.id}" aria-label="Se ${v.t}" style="left:${(x+(B-w)/2)/1.96}%;top:${(y+(H-h)/2)/1.45}%;width:${w/1.96}%">${ram(v,v.alt,`aspect-ratio:${a}`)}</button>`}).join('');
-  const n=alle()[0];document.querySelector('.naer').style.backgroundImage=n?`url("${src(n)}")`:'none';$('naer-k').hidden=!n;if(n){$('naer-k').dataset.vis=n.id;$('naer-k').innerHTML='Åbn '+n.t}
+  const n=alle().find(v=>!v.solgt);document.querySelector('.naer').style.backgroundImage=n?`url("${src(n)}")`:'none';$('naer-k').hidden=!n;if(n){$('naer-k').dataset.vis=n.id;$('naer-k').innerHTML='Åbn '+n.t}
 }
 
+const ggShareIcon='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>';
+const ggShare=v=>`<button class="gg-share" type="button" data-del="${v.id}" aria-label="Del ${v.t}">${ggShareIcon} Del</button>`;
+let ggToastTimer;
+function ggToast(t){const e=$('gg-toast');if(!e)return;clearTimeout(ggToastTimer);e.textContent=t;e.hidden=false;ggToastTimer=setTimeout(()=>e.hidden=true,3200)}
+async function ggDel(id){
+  const v=find(id);if(!v)return;const u=new URL(location.pathname,location.origin);u.searchParams.set('maleri',id);
+  if(navigator.share){try{await navigator.share({title:v.raa?.t||v.t,text:'Se dette værk hos Garage Galleriet',url:u.href});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(u.href);ggToast('Link kopieret – klar til at dele.')}catch{window.prompt('Kopiér linket til værket:',u.href)}
+}
+let ggSharedOpened=false;
+function ggOpenShared(){const id=new URLSearchParams(location.search).get('maleri');if(!ggSharedOpened&&id&&find(id)){ggSharedOpened=true;visVaerk(id)}}
+function ggSold(){
+  const sold=egne.filter(v=>v.solgt);
+  $('solgte-tom').hidden=!!sold.length;
+  $('solgte-vaerker').innerHTML=sold.map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${maal(v)}</p><p class="pris">Solgt</p><div class="gg-actions">${ggShare(v)}</div></article>`).join('');
+}
 const knap=v=>v.demo?`<button class="b alt" type="button" data-vis="${v.id}">Se illustration</button>`:v.solgt?'<button class="b" type="button" disabled>Solgt</button>':`<button class="b" type="button" data-laeg="${v.id}" aria-label="${kurv.includes(v.id)?'Se kurven med':'Læg i kurv:'} ${v.t}">${kurv.includes(v.id)?'Se kurven':'Læg i kurv'}</button>`;
 
 function galleri(){
-  if(emne!=='Alle'&&!alle().some(v=>v.emne===emne))emne='Alle';
+  const aktive=alle().filter(v=>!v.solgt);if(emne!=='Alle'&&!aktive.some(v=>v.emne===emne))emne='Alle';
   const s=$('sorter').value,o={nyt:()=>0,lav:(a,b)=>a.pris-b.pris,hoej:(a,b)=>b.pris-a.pris,stor:(a,b)=>b.b*b.h-a.b*a.h}[s];
-  $('emner').innerHTML=['Alle',...new Set(alle().map(v=>v.emne))].map(e=>`<button type="button" data-emne="${e}" aria-pressed="${e===emne}">${e}</button>`).join('');
-  $('vaerker').innerHTML=alle().filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${v.demo?'Eksempelmål: ':''}${maal(v)}</p><p class="pris">${v.demo?'AI-eksempel · ikke til salg':kr(v.pris)}</p>${knap(v)}</article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
+  $('emner').innerHTML=['Alle',...new Set(aktive.map(v=>v.emne))].map(e=>`<button type="button" data-emne="${e}" aria-pressed="${e===emne}">${e}</button>`).join('');
+  $('vaerker').innerHTML=aktive.filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${v.demo?'Eksempelmål: ':''}${maal(v)}</p><p class="pris">${v.demo?'AI-eksempel · ikke til salg':kr(v.pris)}</p><div class="gg-actions">${knap(v)}${ggShare(v)}</div></article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
 }
 function rum(){
   const v=find(valgt)||alle()[0],[n,k]=VAEGGE[farve],cy=v?Math.max(158,108+v.h/2):0;
@@ -441,7 +493,7 @@ function rum(){
 }
 function visVaerk(id){
   const v=find(id);
-  $('vis-i').innerHTML=`<div class="flade"><span class="ram" style="--ri:url(img/ramme-${v.f}.webp);--a:${v.b/v.h}"><button class="zoom" type="button" aria-pressed="false" aria-label="Zoom ind på ${v.t}"><img src="${src(v)}" alt="${v.alt}"></button></span></div><div class="t"><h2 id="vis-t">${v.t}</h2><dl><dt>${v.demo?'Eksempelmål':'Størrelse'}</dt><dd>${maal(v)}</dd><dt>Teknik</dt><dd>${v.tek}</dd><dt>Ramme</dt><dd>${v.ramme}</dd></dl><p>${v.demo?'AI-genereret, original digital illustration til inspiration. Ikke et fysisk maleri til salg.':'Originalt maleri. Der findes kun dette ene.'}</p><p class="pris">${v.demo?'Ikke til salg':kr(v.pris)}</p>${v.demo?'':knap(v)}<button class="b alt" type="button" data-proev="${id}">Prøv på væggen</button></div>`;
+  $('vis-i').innerHTML=`<div class="flade"><span class="ram" style="--ri:url(img/ramme-${v.f}.webp);--a:${v.b/v.h}"><button class="zoom" type="button" aria-pressed="false" aria-label="Zoom ind på ${v.t}"><img src="${src(v)}" alt="${v.alt}"></button></span></div><div class="t"><h2 id="vis-t">${v.t}</h2><dl><dt>${v.demo?'Eksempelmål':'Størrelse'}</dt><dd>${maal(v)}</dd><dt>Teknik</dt><dd>${v.tek}</dd><dt>Ramme</dt><dd>${v.ramme}</dd></dl><p>${v.demo?'AI-genereret, original digital illustration til inspiration. Ikke et fysisk maleri til salg.':'Originalt maleri. Der findes kun dette ene.'}</p><p class="pris">${v.demo?'Ikke til salg':v.solgt?'Solgt':kr(v.pris)}</p>${v.demo?'':knap(v)}${ggShare(v)}<button class="b alt" type="button" data-proev="${id}">Prøv på væggen</button></div>`;
   if(!$('vis').open)$('vis').showModal();
 }
 const varer=()=>kurv.map(find).filter(v=>v&&!v.solgt&&!v.demo),hent=()=>$('lev-hent').checked;
@@ -456,7 +508,7 @@ function tegnKurv(){
   $('sum').innerHTML=`<div><span>Malerier</span><span>${kr(total()-fragt())}</span></div><div><span>Fragt</span><span>${fragt()?kr(fragt()):'Gratis'}</span></div><div class="i"><span>I alt</span><span>${kr(total())}</span></div>`;
 }
 function gem(){try{localStorage.setItem('kurv',JSON.stringify(kurv))}catch{}$('faerdig').hidden=true;tegnKurv();galleri();rum()}
-const tegnAlt=()=>{haeng();galleri();rum();tegnKurv();if(lager?.ejer)tegnEgne()};
+const tegnAlt=()=>{haeng();galleri();rum();tegnKurv();ggSold();if(lager?.ejer)tegnEgne();ggOpenShared()};
 const aabn=()=>{tegnKurv();if($('vis').open)$('vis').close();if(!$('kurv').open)$('kurv').showModal()};
 
 document.addEventListener('click',e=>{
@@ -465,8 +517,9 @@ document.addEventListener('click',e=>{
   if(!t)return;const d=t.dataset;
   if(t.matches('.luk'))t.closest('dialog').close();
   if('luk'in d)$('kurv').close();
-  if('konto'in d)$('konto').showModal();
-  if(d.vis)visVaerk(d.vis);
+  if('konto'in d&&lager)$('konto').showModal();
+  if(d.vis&&find(d.vis))visVaerk(d.vis);
+  if(d.del)ggDel(d.del);
   if(d.laeg&&find(d.laeg)&&!find(d.laeg).demo&&!find(d.laeg).solgt){if(!kurv.includes(d.laeg)){kurv.push(d.laeg);gem()}aabn()}
   if(d.fjern){kurv=kurv.filter(i=>i!==d.fjern);gem()}
   if(d.emne){emne=d.emne;galleri();document.querySelector('[data-emne][aria-pressed=true]').focus()}
@@ -532,8 +585,8 @@ async function supabaseLager(){
 let retter=null,billede=null;
 function tegnKonto(){
   const l=lager,inde=!!l.mail||l.ejer;
-  $('aabn-konto').hidden=!l.kunder&&!l.ejer;$('aabn-konto').textContent=l.ejer?'Læg billede op':inde?'Min konto':'Log ind';$('nyheder').hidden=!l.kunder||inde;
-  $('konto-t').textContent=l.ejer?'Din butik':inde?'Min konto':'Log ind';
+  $('aabn-konto').hidden=!l.kunder&&!l.ejer;$('aabn-konto').textContent=l.ejer?'Administration':inde?'Min konto':'Log ind';$('nyheder').hidden=!l.kunder||inde;$('gg-news-note').hidden=!!l.kunder;$('gg-news-button').hidden=!l.kunder;
+  $('konto-t').textContent=l.ejer?'Administration':inde?'Min konto':'Log ind';
   $('login').hidden=inde;$('kode').hidden=true;$('inde').hidden=!l.mail;$('hvem').textContent=`Du er logget ind som ${l.mail}.`;$('nyheder-til').checked=!!l.nyheder;
   $('ejer').hidden=!l.ejer;$('m-send-l').hidden=!l.kunder||!!retter;$('eksempler').checked=visEks;
   $('ejer-note').textContent=l.kunder?'':'Kun du kan se det her panel. Kundernes login og nyhedsmails bliver tændt, når siden ligger på sit eget domæne.';
@@ -541,8 +594,20 @@ function tegnKonto(){
 }
 function tegnEgne(){
   $('eksempler').checked=visEks;$('emne-liste').innerHTML=[...new Set(alle().map(v=>v.emne))].map(e=>`<option>${e}</option>`).join('');
-  $('egne').innerHTML=egne.map(v=>`<div class="l"><img src="${src(v)}" alt=""><div><strong>${v.t}</strong><br>${maal(v)}<br><button type="button" data-ret="${v.id}" aria-label="Ret ${v.t}">Ret</button><button type="button" data-solgt="${v.id}">${v.solgt?'Sæt til salg':'Markér solgt'}</button><button type="button" data-slet="${v.id}" aria-label="Slet ${v.t}">Slet</button></div><strong>${v.solgt?'Solgt':kr(v.pris)}</strong></div>`).join('')||'<p>Du har ikke lagt nogen op endnu.</p>';
+  const til=egne.filter(v=>!v.solgt),solgt=egne.filter(v=>v.solgt);
+  $('gg-admin-stats').innerHTML=[['Værker i alt',egne.length],['Til salg',til.length],['Solgt',solgt.length],['Udbudspris i alt',kr(til.reduce((n,v)=>n+v.pris,0))]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('');
+  const q=$('gg-admin-search').value.trim().toLocaleLowerCase('da'),f=$('gg-admin-filter').value;
+  const fund=egne.filter(v=>(!q||[v.raa?.t,v.raa?.tek,v.raa?.emne].some(x=>String(x||'').toLocaleLowerCase('da').includes(q)))&&(f==='alle'||(f==='tilsalg'&&!v.solgt)||(f==='solgt'&&v.solgt)||(f==='ikkeudsendt'&&!v.solgt&&!v.raa?.udsendt)));
+  $('gg-admin-count').textContent=`${fund.length} af ${egne.length} værker`;
+  $('egne').innerHTML=fund.map(v=>`<div class="l"><img src="${src(v)}" alt=""><div><strong>${v.t}</strong><br>${maal(v)}<br><button type="button" data-ret="${v.id}" aria-label="Ret ${v.t}">Ret</button><button type="button" data-solgt="${v.id}">${v.solgt?'Sæt til salg':'Markér solgt'}</button><button type="button" data-slet="${v.id}" aria-label="Slet ${v.t}">Slet</button></div><strong>${v.solgt?'Solgt':kr(v.pris)}</strong></div>`).join('')||'<p>Ingen værker matcher din søgning.</p>';
 }
+$('gg-admin-search').oninput=$('gg-admin-filter').onchange=()=>{if(lager?.ejer)tegnEgne()};
+$('gg-admin-export').onclick=()=>{
+  if(!lager?.ejer)return;
+  const csvCell=x=>{let v=String(x??'');if(/^[=+\-@\t\r\n]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const rows=[['Titel','Teknik','Emne','Bredde cm','Højde cm','Pris DKK','Status','Nyhedsmail'],...egne.map(v=>[v.raa?.t||v.t,v.raa?.tek||v.tek,v.raa?.emne||v.emne,v.b,v.h,v.pris,v.solgt?'Solgt':'Til salg',v.raa?.udsendt||'Ikke registreret'])];
+  const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='garage-galleriet-vaerker.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
 const visFil=(url,a)=>{$('fil-vis').hidden=!url;$('fil-t').hidden=!!url;if(url){$('fil-vis').style.cssText=`--ri:url(img/ramme-${$('m-f').value}.webp);--a:${a}`;$('fil-vis').dataset.a=a;$('fil-vis').firstElementChild.src=url}};
 function nulstil(){retter=null;billede=null;$('maleri').reset();visFil();$('maleri-t').textContent='Læg et maleri op';$('m-gem').textContent='Læg op';$('m-fortryd').hidden=true;$('m-send-l').hidden=!lager.kunder}
 /* billedet skaleres ned i browseren, så store fotos fra telefonen også kan lægges op */
@@ -577,6 +642,10 @@ $('egne').onclick=e=>{const k=e.target.closest('button');if(!k)return;const d=k.
   if(d.slet){if(k.dataset.sikker)udfoer(k,async()=>{await lager.slet(v.raa);if(retter===v.id)nulstil()},'Maleriet blev ikke slettet. Prøv igen.');else{k.dataset.sikker=1;k.textContent='Slet for altid?'}}
 };
 tegnAlt();
+if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('gg-reveal-now');observer.unobserve(entry.target)}}},{threshold:.08});
+  document.querySelectorAll('main section:not(.hero),footer .bund').forEach(el=>observer.observe(el));
+}
 (async()=>{
   try{lager=SUPABASE.url?await supabaseLager():window.claude?.use?await claudeLager():null}catch(e){console.error(e)}
   if(!lager)return;tegnKonto();
@@ -587,5 +656,6 @@ tegnAlt();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-live]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<div id="gg-toast" class="gg-toast" role="status" hidden></div>
 </body>
 </html>
