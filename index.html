@@ -85,6 +85,19 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 #gg-room-status{font-size:14px;min-height:1.3em}
 @media(max-width:860px){#gg-own-scene{order:-1;min-height:280px;padding:10px}}
 </style>
+<style>
+/* Scroll-driven painting: decorative edge strokes and a real progress-linked palette. */
+body{position:relative}
+#gg-paint-layer{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden;contain:paint}
+#gg-paint-layer path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+#gg-palette{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(15px,env(safe-area-inset-bottom));z-index:6;width:clamp(112px,12vw,176px);pointer-events:none;user-select:none;filter:drop-shadow(0 5px 9px #24150f30);text-align:center}
+#gg-palette svg{display:block;width:100%;height:auto;overflow:visible}
+#gg-palette .gg-paint-dab{transform-box:fill-box;transform-origin:center}
+#gg-palette-caption{display:inline-block;margin-top:3px;padding:3px 9px;border-radius:20px;background:var(--paper);color:var(--ink);font:500 11px/1.35 var(--face);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+body:has(dialog[open]) #gg-palette{visibility:hidden}
+@media(max-width:600px){#gg-palette{width:91px;right:5px;bottom:max(8px,env(safe-area-inset-bottom))}#gg-palette-caption{font-size:9px;padding:2px 6px}}
+@media(prefers-reduced-motion:reduce),print{#gg-palette,#gg-paint-layer{display:none!important}}
+</style>
 </head>
 <body>
 
@@ -749,5 +762,91 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-live]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <div id="gg-toast" class="gg-toast" role="status" hidden></div>
+<svg id="gg-paint-layer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+<div id="gg-palette" aria-hidden="true">
+<svg viewBox="0 0 192 137" xmlns="http://www.w3.org/2000/svg" focusable="false">
+<defs>
+<linearGradient id="gg-wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d7b8"/><stop offset=".48" stop-color="#d5ae85"/><stop offset="1" stop-color="#ab805a"/></linearGradient>
+<linearGradient id="gg-brush-metal"><stop stop-color="#8f8b82"/><stop offset=".5" stop-color="#f0e5d7"/><stop offset="1" stop-color="#8e8579"/></linearGradient>
+</defs>
+<path d="M92 8C40 1 4 25 4 68c0 44 43 66 96 65 43 0 80-20 84-48 3-20-10-25-31-28-19-3-15-16-29-34C117 14 106 9 92 8Z" fill="#79563c" opacity=".8" transform="translate(0 3)"/>
+<path fill="url(#gg-wood)" fill-rule="evenodd" stroke="#9e7654" stroke-width="1.5" d="M92 8C40 1 4 25 4 68c0 44 43 66 96 65 43 0 80-20 84-48 3-20-10-25-31-28-19-3-15-16-29-34C117 14 106 9 92 8Z M145 76a13 10-25 1 0 18 14 13 10-25 1 0-18-14Z"/>
+<g fill="none" stroke="#8f6548" stroke-linecap="round" opacity=".19">
+<path d="M17 51Q55 13 102 20M13 68Q60 37 116 36M22 94Q75 57 128 53M39 112Q90 82 128 75M72 121Q114 104 133 102M111 124q39-15 58-26"/>
+<path stroke="#fff0d6" d="M13 70Q18 20 85 12M25 104Q63 128 111 126" opacity=".85"/>
+</g>
+<g class="gg-paint-dab" data-paint="0"><path fill="#b76d56" d="M19 54q-1-9 10-13 12-5 18 4 10 5 5 14-7 11-22 8-11 0-11-13Z"/><path d="M25 49q9-6 15-3" stroke="#f1b6a0" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".75"/></g>
+<g class="gg-paint-dab" data-paint="1"><path fill="#b29b77" d="M48 30q-2-9 9-13 13-6 21 4 7 11-4 17-11 6-20 1-7-3-6-9Z"/><path d="M55 24q8-5 15-1" stroke="#eee0bf" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".8"/></g>
+<g class="gg-paint-dab" data-paint="2"><path fill="#77876a" d="M86 25q0-12 13-13 15-2 23 10 4 13-12 17-12 3-20-4-5-4-4-10Z"/><path d="M94 21q9-4 16 1" stroke="#c7d0ac" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".8"/></g>
+<g class="gg-paint-dab" data-paint="3"><path fill="#607b83" d="M18 88q-5-10 7-14 14-5 23 3 8 9 0 17-12 11-24 2-6-3-6-8Z"/><path d="M25 81q8-5 15 0" stroke="#b3d1d1" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".75"/></g>
+<g class="gg-paint-dab" data-paint="4"><path fill="#9b7169" d="M52 108q-3-10 10-16 14-6 23 5 7 10-4 18-11 7-22 1-6-3-7-8Z"/><path d="M60 102q7-4 15 0" stroke="#e0b0a7" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".75"/></g>
+<g class="gg-paint-dab" data-paint="5"><path fill="#61473a" d="M92 113q-3-10 10-15 14-6 23 4 8 10-4 17-13 8-24 0-5-2-5-6Z"/><path d="M101 107q8-5 16-1" stroke="#b39478" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".8"/></g>
+<g transform="rotate(-24 100 76)">
+<path d="M69 72q-10-5-17 1-5 5-12 5 14 11 30 4Z" fill="#9b7450"/>
+<path d="M42 77q12-1 22-4" stroke="#d4b28b" stroke-width="1.8" fill="none"/>
+<rect x="68" y="71" width="17" height="12" rx="1.5" fill="url(#gg-brush-metal)" stroke="#8a8275" stroke-width=".6"/>
+<path d="M85 72L164 74Q171 77 164 80L85 82Z" fill="#352019"/>
+<path d="M90 74l70 2" stroke="#8d6851" stroke-width="1" opacity=".9"/>
+</g>
+</svg>
+<span id="gg-palette-caption">100 % maling tilbage</span>
+</div>
+<script>
+(() => {
+  const layer=document.getElementById('gg-paint-layer'),palette=document.getElementById('gg-palette');
+  if(!layer||!palette)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const colors=['#b76d56','#b29b77','#77876a','#607b83','#9b7169','#61473a'];
+  const dabs=[...palette.querySelectorAll('[data-paint]')],caption=document.getElementById('gg-palette-caption');
+  const NS='http://www.w3.org/2000/svg',clamp=x=>Math.max(0,Math.min(1,x));
+  let groups=[],lastW=0,lastH=0,lastV=0,frame=0,lastP=-1;
+  function makeStroke(d,color,width,opacity){
+    const p=document.createElementNS(NS,'path');
+    p.setAttribute('d',d);p.setAttribute('stroke',color);p.setAttribute('stroke-width',width);p.setAttribute('opacity',opacity);p.setAttribute('pathLength','1');
+    return p;
+  }
+  function rebuild(w,h,v){
+    lastW=w;lastH=h;lastV=v;lastP=-1;groups=[];
+    layer.setAttribute('viewBox','0 0 '+w+' '+h);
+    const frag=document.createDocumentFragment(),range=Math.max(0,h-v),edge=w<=600?6:Math.min(27,w*.021),width=w<=600?7:Math.min(25,w*.018),sway=w<=600?1.8:Math.min(8,w*.005);
+    for(let i=0;i<colors.length;i++){
+      const side=i%2===0?1:-1,x=side===1?edge:w-edge,y0=v*.52+range*i/colors.length,y1=v*.52+range*(i+1)/colors.length,l=y1-y0;
+      const group=document.createElementNS(NS,'g'),paths=[];
+      const d=(offset,variation)=>{
+        const a=x+offset,b=side*sway*variation;
+        return 'M '+a+' '+y0+' C '+(a+b)+' '+(y0+l*.11)+' '+(a-b*.5)+' '+(y0+l*.19)+' '+(a+b*.35)+' '+(y0+l*.32)+' S '+(a+b)+' '+(y0+l*.48)+' '+(a-b*.25)+' '+(y0+l*.63)+' S '+(a-b)+' '+(y0+l*.85)+' '+a+' '+y1;
+      };
+      for(const [offset,scale,opacity,variation] of [[0,1,.34,1],[-side*width*.20,.33,.50,.82],[side*width*.30,.15,.37,1.15]]){
+        const path=makeStroke(d(offset,variation),colors[i],width*scale,opacity);
+        paths.push(path);group.appendChild(path);
+      }
+      frag.appendChild(group);groups.push(paths);
+    }
+    layer.replaceChildren(frag);
+  }
+  function update(){
+    frame=0;if(reduced.matches)return;
+    const root=document.documentElement,w=root.clientWidth,v=root.clientHeight,h=Math.max(v,document.body.scrollHeight);
+    if(w!==lastW||h!==lastH||v!==lastV)rebuild(w,h,v);
+    const range=Math.max(0,root.scrollHeight-v),p=range>0?clamp(window.scrollY/range):0;
+    if(p===lastP)return;lastP=p;
+    groups.forEach((paths,i)=>{
+      const used=clamp(p*colors.length-i),left=1-used;
+      paths.forEach(path=>path.style.strokeDashoffset=String(1-used));
+      dabs[i].style.transform='scale('+Math.sqrt(left)+')';
+      dabs[i].style.opacity=left>0?String(Math.min(1,left*8)): '0';
+    });
+    const percent=Math.round((1-p)*100);
+    caption.textContent=percent+' % maling tilbage';
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('load',schedule,{once:true});
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+  if(reduced.addEventListener)reduced.addEventListener('change',()=>{lastP=-1;schedule()});
+  schedule();
+})();
+</script>
 </body>
 </html>
