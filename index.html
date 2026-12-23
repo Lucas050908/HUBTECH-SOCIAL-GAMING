@@ -99,6 +99,14 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 .gg-wall-enter{animation:gg-wall-in .48s cubic-bezier(.2,.8,.2,1) both}
 @media(prefers-reduced-motion:reduce){.gg-wall-enter{animation:none!important}}
 </style>
+<style>
+.insta-top{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid var(--line);color:var(--ink);background:var(--paper);text-decoration:none;transition:background .2s,transform .2s,border-color .2s}
+.insta-top:hover{background:var(--wall);border-color:currentColor;transform:translateY(-2px)}
+.insta-top svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:721px) and (max-width:1100px){.top .in{gap:12px}.top nav{gap:12px}.top nav a{font-size:14px}.top .logo{font-size:17px}}
+@media(max-width:480px){.top .in{column-gap:8px}.insta-top{width:44px;height:44px;flex-basis:44px}.insta-top svg{width:21px;height:21px}}
+@media(max-width:360px){.top .logo span{display:none}}
+</style>
 </head>
 <body>
 
@@ -114,6 +122,7 @@ h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}
 <header class="top"><div class="in">
   <a class="logo" href="#top" id="logo"><img class="n" id="n" src="img/garage-galleriet.svg" alt="" width="64" height="64"><span data-navn>Garage Galleriet</span></a>
   <nav aria-label="Sider"><a href="#malerier">Malerier</a><a href="#solgte">Solgte værker</a><a href="#vaeg">Prøv på væggen</a><a href="#koeb">Sådan køber du</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="insta-top" href="https://www.instagram.com/garage_galleriet/" target="_blank" rel="noopener noreferrer" aria-label="Besøg Garage Galleriet på Instagram (åbner i ny fane)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
   <button class="kurv let" id="aabn-konto" type="button" hidden>Log ind</button>
   <button class="kurv" id="aabn-kurv" type="button">Kurv <span id="antal">0</span></button>
 </div></header>
