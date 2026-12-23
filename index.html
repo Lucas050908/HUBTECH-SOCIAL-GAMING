@@ -98,6 +98,34 @@ body:has(dialog[open]) #gg-palette{visibility:hidden}
 @media(max-width:600px){#gg-palette{width:91px;right:5px;bottom:max(8px,env(safe-area-inset-bottom))}#gg-palette-caption{font-size:9px;padding:2px 6px}}
 @media(prefers-reduced-motion:reduce),print{#gg-palette,#gg-paint-layer{display:none!important}}
 </style>
+<style>
+/* Scroll-driven paint palette, separate from the page's interactive content. */
+#gg-paint-trail{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#gg-paint-trail svg{display:block;width:100%;height:100%;overflow:visible}
+#gg-paint-trail path{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.24}
+main{position:relative}
+main>section{position:relative;z-index:1}
+#gg-paint-trail{z-index:2}
+#gg-paint-palette{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:6;width:120px;padding:7px 9px 10px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 26px #24150f24;pointer-events:none}
+#gg-paint-palette svg{display:block;width:100%;height:auto}
+#gg-paint-palette .gg-paint-caption{text-align:center;font-size:10px;font-weight:600;line-height:1.3}
+#gg-paint-palette .gg-paint-dot{transform-box:fill-box;transform-origin:center}
+#gg-paint-palette .gg-paint-meter{height:3px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 7px 0}
+#gg-paint-meter-fill{height:100%;background:#a96e51;transform-origin:left center}
+body:has(dialog[open]) #gg-paint-palette{visibility:hidden}
+.gg-custom-wall{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+#gg-wall-wheel{position:relative;width:124px;height:124px;flex:none;border-radius:50%;background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);touch-action:none;cursor:crosshair;border:2px solid #fff9ef80}
+#gg-wall-wheel::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffffff00 70%)}
+#gg-wall-marker{position:absolute;width:15px;height:15px;border:2px solid white;border-radius:50%;box-shadow:0 0 0 1px #352019;transform:translate(-50%,-50%);pointer-events:none}
+.gg-wall-controls{display:grid;gap:7px;flex:1;min-width:105px;font-size:13px}
+.gg-wall-controls input[type=range]{width:100%;accent-color:var(--sun)}
+#gg-wall-color{width:44px;height:38px;border:1px solid #fff9ef80;border-radius:6px;padding:3px;background:transparent;cursor:pointer}
+#gg-wall-value{font-variant-numeric:tabular-nums}
+@keyframes gg-wall-in{from{opacity:0;filter:brightness(.85);scale:.94;rotate:-1.5deg}to{opacity:1;filter:brightness(1);scale:1;rotate:0deg}}
+.gg-wall-enter{animation:gg-wall-in .48s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:600px){#gg-paint-palette{width:84px;right:7px;bottom:8px;padding:5px 5px 7px;border-radius:12px}#gg-paint-palette .gg-paint-caption{font-size:9px}#gg-paint-trail path{opacity:.17}}
+@media(prefers-reduced-motion:reduce){#gg-paint-palette,#gg-paint-trail{display:none!important}.gg-wall-enter{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -131,7 +159,7 @@ body:has(dialog[open]) #gg-palette{visibility:hidden}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0;gap:8px;padding-bottom:222px}.hero .lag{object-position:100% 100%}.hang{width:min(100%,600px);justify-self:center;margin:22px 0 14px}.ord p{margin:14px 0 20px;font-size:18px}}
 @media(max-width:560px){.hero .in{padding-bottom:186px}}
 </style>
-<main id="top">
+<main id="top"><div id="gg-paint-trail" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path data-gg-stroke="0" stroke="#bc8b67" stroke-width="9" vector-effect="non-scaling-stroke" d="M25 8 C37 40 14 110 27 162"/><path data-gg-stroke="1" stroke="#aab49b" stroke-width="7" vector-effect="non-scaling-stroke" d="M975 174 C963 206 986 276 973 328"/><path data-gg-stroke="2" stroke="#69848a" stroke-width="9" vector-effect="non-scaling-stroke" d="M25 340 C37 372 14 442 27 494"/><path data-gg-stroke="3" stroke="#c38d77" stroke-width="7" vector-effect="non-scaling-stroke" d="M975 506 C963 538 986 608 973 660"/><path data-gg-stroke="4" stroke="#b29a7a" stroke-width="9" vector-effect="non-scaling-stroke" d="M25 672 C37 704 14 774 27 826"/><path data-gg-stroke="5" stroke="#786255" stroke-width="7" vector-effect="non-scaling-stroke" d="M975 838 C963 870 986 940 973 992"/></svg></div>
 <section class="hero"><div class="in">
   <div class="ord">
     <h1>Kunst og inspiration til din væg</h1>
@@ -200,7 +228,8 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
       <p id="gg-room-status" role="status">Vælg et foto for at komme i gang.</p>
     </div>
     <div><h3>Vælg maleri</h3><div class="tom" id="tom"></div></div>
-    <div id="gg-wall-colors"><h3>Vægfarve: <span id="farvenavn"></span></h3><div class="far" id="far"></div></div>
+    <div id="gg-wall-colors"><h3>Vægfarve: <span id="farvenavn"></span></h3><div class="far" id="far"></div>
+<div class="gg-custom-wall"><div id="gg-wall-wheel" role="group" aria-label="Farvehjul, vælg nuance med mus eller berøring"><span id="gg-wall-marker" style="left:50%;top:50%"></span></div><div class="gg-wall-controls"><label for="gg-wall-light">Lysstyrke</label><input id="gg-wall-light" type="range" min="0" max="100" value="100"><label for="gg-wall-color">Vælg præcis farve</label><div style="display:flex;align-items:center;gap:8px"><input id="gg-wall-color" type="color" value="#e7b3a8"><span id="gg-wall-value">#E7B3A8</span></div></div></div></div>
     <div class="nu"><div aria-live="polite"><strong id="nu-t"></strong><span id="nu-m"></span></div><button class="b" type="button" id="nu-k"></button></div>
   </div>
   <div class="scene" id="gg-default-scene"><div class="plade" id="plade"><div id="s-mal"></div><img class="lag lys" src="img/stue-lys.jpg" alt=""><img class="lag" src="img/stue-for.webp" alt="Stue med sofa, lampe og plante i sollys"><span class="maal" id="maal"></span></div></div>
@@ -524,10 +553,31 @@ function galleri(){
   $('vaerker').innerHTML=aktive.filter(v=>emne==='Alle'||v.emne===emne).sort(o).map(v=>`<article class="v" style="--a:${v.b/v.h}"><button class="bil" type="button" data-vis="${v.id}" aria-label="Se ${v.t}">${ram(v)}</button><h3>${v.t}</h3><p>${v.demo?'Eksempelmål: ':''}${maal(v)}</p><p class="pris">${v.demo?'AI-eksempel · ikke til salg':kr(v.pris)}</p><div class="gg-actions">${knap(v)}${ggShare(v)}</div></article>`).join('')||'<p>Der er ingen malerier til salg lige nu.</p>';
 }
 let ggRoomMode=false,ggRoomUrl=null,ggRoomSeq=0;
+let ggLastRoomArt='',ggLastDefaultArt='';
+const ggMotion=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ggAnimateArt(el){if(!el||!ggMotion())return;el.classList.remove('gg-wall-enter');void el.offsetWidth;el.classList.add('gg-wall-enter')}
+let ggWallCustom=null,ggHue=0,ggSat=0,ggVal=1;
+function ggHsv(h,s,v){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};return '#'+[f(5),f(3),f(1)].map(n=>n.toString(16).padStart(2,'0')).join('')}
+function ggWallControls(hex){
+ const [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16)/255),max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+ ggHue=d===0?0:60*(max===r?((g-b)/d+6)%6:max===g?(b-r)/d+2:(r-g)/d+4);
+ ggSat=max?d/max:0;ggVal=max;
+ const a=ggHue*Math.PI/180;$('gg-wall-marker').style.left=(50+50*ggSat*Math.sin(a))+'%';$('gg-wall-marker').style.top=(50-50*ggSat*Math.cos(a))+'%';
+ $('gg-wall-light').value=Math.round(ggVal*100);$('gg-wall-color').value=hex;$('gg-wall-value').textContent=hex.toUpperCase()
+}
+function ggWallChoose(hex){ggWallCustom=hex;ggWallControls(hex);rum()}
+$('gg-wall-color').addEventListener('input',e=>ggWallChoose(e.target.value));
+$('gg-wall-light').addEventListener('input',e=>ggWallChoose(ggHsv(ggHue,ggSat,+e.target.value/100)));
+const ggWheel=$('gg-wall-wheel');let ggWheelPointer=null;
+function ggWheelPick(e){const q=ggWheel.getBoundingClientRect(),x=(e.clientX-q.left-q.width/2)/(q.width/2),y=(e.clientY-q.top-q.height/2)/(q.height/2);const h=(Math.atan2(x,-y)*180/Math.PI+360)%360;ggWallChoose(ggHsv(h,Math.min(1,Math.hypot(x,y)),ggVal))}
+ggWheel.addEventListener('pointerdown',e=>{if(e.button!==0)return;ggWheelPointer=e.pointerId;ggWheel.setPointerCapture(e.pointerId);ggWheelPick(e);e.preventDefault()});
+ggWheel.addEventListener('pointermove',e=>{if(e.pointerId===ggWheelPointer)ggWheelPick(e)});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])ggWheel.addEventListener(type,()=>ggWheelPointer=null);
 function ggRoomRender(){
   const v=find(valgt)||alle()[0],art=$('gg-room-art');
-  if(!v){art.innerHTML='';return}
-  art.innerHTML=ram(v,v.t);
+  if(!v){art.innerHTML='';ggLastRoomArt='';return}
+  const key=v.id+'|'+src(v)+'|'+v.f+'|'+v.b+'|'+v.h;
+  if(ggLastRoomArt!==key){const changed=!!ggLastRoomArt;ggLastRoomArt=key;art.innerHTML=ram(v,v.t);if(changed)ggAnimateArt(art.firstElementChild)}
   art.style.aspectRatio=v.b/v.h;
   art.style.width=$('gg-room-size').value+'%';
   art.style.left=$('gg-room-x').value+'%';
@@ -583,14 +633,15 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])ggArt.addEv
 ggArt.addEventListener('keydown',e=>{const d={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];if(d){e.preventDefault();ggSetPosition(+$('gg-room-x').value+d[0],+$('gg-room-y').value+d[1])}});
 window.addEventListener('pagehide',e=>{if(!e.persisted&&ggRoomUrl)URL.revokeObjectURL(ggRoomUrl)});
 function rum(){
-  const v=find(valgt)||alle()[0],[n,k]=VAEGGE[farve],cy=v?Math.max(158,108+v.h/2):0;
+  const v=find(valgt)||alle()[0],[n,k]=ggWallCustom?['Egen farve',ggWallCustom]:VAEGGE[farve],cy=v?Math.max(158,108+v.h/2):0;
   $('vaeg').hidden=!v;if(!v)return;valgt=v.id;
   $('tom').innerHTML=alle().map(w=>`<button type="button" data-rum="${w.id}" aria-pressed="${w.id===valgt}" aria-label="${w.t}"><img src="${src(w)}" alt=""></button>`).join('');
-  $('far').innerHTML=VAEGGE.map(([m,c],i)=>`<button type="button" data-farve="${i}" aria-pressed="${i===farve}" aria-label="${m}" style="--k:${c}"></button>`).join('');
-  $('farvenavn').textContent=n.toLowerCase();$('plade').style.setProperty('--v',k);
+  $('far').innerHTML=VAEGGE.map(([m,c],i)=>`<button type="button" data-farve="${i}" aria-pressed="${!ggWallCustom&&i===farve}" aria-label="${m}" style="--k:${c}"></button>`).join('');
+  $('farvenavn').textContent=n.toLowerCase();$('plade').style.setProperty('--v',k);ggWallControls(k);
   /* pladen er 420 × 336 cm, og gulvlinjen ligger 63 cm oppe; rammen er 2,2 cm bred */
   const top=(336-63-cy)/3.36;
-  $('s-mal').innerHTML=ram(v,v.t+' på væggen',`left:50%;top:${top}%;width:${(v.b+4.4)/4.2}%;aspect-ratio:${v.b+4.4}/${v.h+4.4}`);
+  const wallKey=v.id+'|'+src(v)+'|'+v.f+'|'+v.b+'|'+v.h;
+  if(ggLastDefaultArt!==wallKey){const changed=!!ggLastDefaultArt;ggLastDefaultArt=wallKey;$('s-mal').innerHTML=ram(v,v.t+' på væggen',`left:50%;top:${top}%;width:${(v.b+4.4)/4.2}%;aspect-ratio:${v.b+4.4}/${v.h+4.4}`);if(changed)ggAnimateArt($('s-mal').firstElementChild)}
   $('maal').textContent=maal(v);$('maal').style.cssText=`left:50%;top:calc(${top+(v.h/2+2.2)/3.36}% + 12px)`;
   $('nu-t').innerHTML=v.t;$('nu-m').textContent=v.demo?`Eksempelmål: ${maal(v)} · Ikke til salg`:`${maal(v)}, ${kr(v.pris)}`;
   const b=$('nu-k');b.disabled=!!(v.solgt||v.demo);b.dataset.laeg=v.id;b.textContent=v.demo?'Ikke til salg':v.solgt?'Solgt':kurv.includes(v.id)?'Se kurven':'Læg i kurv';
@@ -629,7 +680,7 @@ document.addEventListener('click',e=>{
   if(d.fjern){kurv=kurv.filter(i=>i!==d.fjern);gem()}
   if(d.emne){emne=d.emne;galleri();document.querySelector('[data-emne][aria-pressed=true]').focus()}
   if(d.rum){valgt=d.rum;rum();document.querySelector('[data-rum][aria-pressed=true]').focus({preventScroll:true})}
-  if(d.farve){farve=+d.farve;rum();document.querySelector('[data-farve][aria-pressed=true]').focus({preventScroll:true})}
+  if(d.farve){ggWallCustom=null;farve=+d.farve;rum();document.querySelector('[data-farve][aria-pressed=true]').focus({preventScroll:true})}
   if(d.proev){valgt=d.proev;rum();$('vis').close();$('vaeg').scrollIntoView()}
 });
 /* zoom: klik for at gå tæt på, bevæg musen eller fingeren for at se rundt */
@@ -761,7 +812,25 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input:not([data-live]),textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<aside id="gg-paint-palette" aria-hidden="true"><svg viewBox="0 0 132 112"><defs><linearGradient id="gg-palette-wood" x2="1" y2="1"><stop stop-color="#ead2b1"/><stop offset="1" stop-color="#bd946c"/></linearGradient></defs><path fill="url(#gg-palette-wood)" stroke="#967351" stroke-width="1.5" d="M64 5C96 2 127 21 128 53C130 89 99 107 62 106C35 106 9 91 5 68C1 48 11 31 25 36C36 41 32 54 43 54C54 52 50 38 40 30C30 17 45 7 64 5Z"/><ellipse cx="22" cy="61" rx="8" ry="12" transform="rotate(-20 22 61)" fill="#352019" opacity=".8"/><g transform="translate(36 30)"><path class="gg-paint-dot" data-gg-paint="0" fill="#bc8b67" d="M-11 -3 Q-9 -13 2 -12 Q13 -11 12 0 Q11 9 2 11 Q-10 12 -11 -3Z"/><path class="gg-paint-dot" data-gg-highlight="0" d="M-7 -4 Q-4 -9 3 -8" fill="none" stroke="#fff9ef" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(69 22)"><path class="gg-paint-dot" data-gg-paint="1" fill="#aab49b" d="M-11 -3 Q-9 -13 2 -12 Q13 -11 12 0 Q11 9 2 11 Q-10 12 -11 -3Z"/><path class="gg-paint-dot" data-gg-highlight="1" d="M-7 -4 Q-4 -9 3 -8" fill="none" stroke="#fff9ef" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(99 39)"><path class="gg-paint-dot" data-gg-paint="2" fill="#69848a" d="M-11 -3 Q-9 -13 2 -12 Q13 -11 12 0 Q11 9 2 11 Q-10 12 -11 -3Z"/><path class="gg-paint-dot" data-gg-highlight="2" d="M-7 -4 Q-4 -9 3 -8" fill="none" stroke="#fff9ef" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(104 69)"><path class="gg-paint-dot" data-gg-paint="3" fill="#c38d77" d="M-11 -3 Q-9 -13 2 -12 Q13 -11 12 0 Q11 9 2 11 Q-10 12 -11 -3Z"/><path class="gg-paint-dot" data-gg-highlight="3" d="M-7 -4 Q-4 -9 3 -8" fill="none" stroke="#fff9ef" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(75 91)"><path class="gg-paint-dot" data-gg-paint="4" fill="#b29a7a" d="M-11 -3 Q-9 -13 2 -12 Q13 -11 12 0 Q11 9 2 11 Q-10 12 -11 -3Z"/><path class="gg-paint-dot" data-gg-highlight="4" d="M-7 -4 Q-4 -9 3 -8" fill="none" stroke="#fff9ef" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(43 78)"><path class="gg-paint-dot" data-gg-paint="5" fill="#786255" d="M-11 -3 Q-9 -13 2 -12 Q13 -11 12 0 Q11 9 2 11 Q-10 12 -11 -3Z"/><path class="gg-paint-dot" data-gg-highlight="5" d="M-7 -4 Q-4 -9 3 -8" fill="none" stroke="#fff9ef" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/></g></svg><div class="gg-paint-caption" id="gg-paint-text">100 % maling tilbage</div><div class="gg-paint-meter"><div id="gg-paint-meter-fill"></div></div></aside>
 <div id="gg-toast" class="gg-toast" role="status" hidden></div>
+<script>
+(()=>{
+ const trail=document.getElementById('gg-paint-trail'),pal=document.getElementById('gg-paint-palette'),paths=[...trail.querySelectorAll('[data-gg-stroke]')],dots=[...pal.querySelectorAll('[data-gg-paint]')],highlights=[...pal.querySelectorAll('[data-gg-highlight]')],fill=document.getElementById('gg-paint-meter-fill'),label=document.getElementById('gg-paint-text');
+ const lengths=paths.map(p=>{const n=p.getTotalLength();p.style.strokeDasharray=n+' '+n;p.style.strokeDashoffset=n;return n});
+ let ticking=false;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ function paint(){
+  ticking=false;const max=document.documentElement.scrollHeight-window.innerHeight,p=max>0?clamp(window.scrollY/max):0;
+  paths.forEach((path,i)=>{const used=clamp(p*paths.length-i);path.style.strokeDashoffset=lengths[i]*(1-used);const left=Math.sqrt(1-used);for(const el of [dots[i],highlights[i]]){el.style.transform='scale('+left+')';el.style.opacity=left>0?'1':'0'}});
+  fill.style.transform='scaleX('+(1-p)+')';label.textContent=p>=.999?'Paletten er tom':Math.round((1-p)*100)+' % maling tilbage';
+ }
+ const schedule=()=>{if(!ticking){ticking=true;requestAnimationFrame(paint)}};
+ addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('load',schedule);
+ if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+ paint();
+})();
+</script>
 <svg id="gg-paint-layer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
 <div id="gg-palette" aria-hidden="true">
 <svg viewBox="0 0 192 137" xmlns="http://www.w3.org/2000/svg" focusable="false">
