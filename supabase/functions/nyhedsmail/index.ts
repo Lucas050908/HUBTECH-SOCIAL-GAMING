@@ -1,25 +1,25 @@
 // Sender en mail om et nyt maleri til alle, der har sagt ja, og tager imod afmeldinger.
 // Udrulles uden JWT-krav (se config.toml), fordi afmelding skal virke uden login. Udsendelse kræver ejeren.
-// Hemmeligheder: RESEND_API_KEY, AFSENDER ("Galleri N <nyt@ditdomæne.dk>"), SIDE ("https://ditdomæne.dk")
+// Hemmeligheder: RESEND_API_KEY, AFSENDER ("Garage Galleriet <nyt@ditdomæne.dk>"), SIDE ("https://ditdomæne.dk")
 import { createClient } from "npm:@supabase/supabase-js@2.119.2";
 
 const env = (n: string) => Deno.env.get(n) ?? "";
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const cors = () => ({ "Access-Control-Allow-Origin": env("SIDE"), "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST" });
+const cors = () => ({ "Access-Control-Allow-Origin": (() => { try { return new URL(env("SIDE")).origin; } catch { return ""; } })(), "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST" });
 const svar = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...cors(), "Content-Type": "application/json" } });
 const esc = (x: unknown) => String(x).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export function mail(m: Record<string, any>, billede: string, side: string, afmeld: string, funktion: string) {
-  const pris = `${Number(m.pris).toLocaleString("da-DK")} kr.`, ud = `${side}/?afmeld=${afmeld}`;
+  const pris = `${Number(m.pris).toLocaleString("da-DK")} kr.`, ud = `${side}/?afmeld=${afmeld}`, vaerk = `${side}/?maleri=${encodeURIComponent(String(m.id))}`;
   return {
     subject: `Nyt maleri: ${m.t}`,
-    html: `<!DOCTYPE html><html lang="da"><body style="margin:0;background:#f7c236;font-family:Arial,sans-serif;color:#2a1526"><div style="max-width:560px;margin:auto;padding:32px 20px">
+    html: `<!DOCTYPE html><html lang="da"><body style="margin:0;background:#e5dcda;font-family:Arial,sans-serif;color:#352019"><div style="max-width:560px;margin:auto;padding:32px 20px">
 <h1 style="font-size:30px;line-height:1.1;margin:0 0 20px">${esc(m.t)}</h1>
-<a href="${side}/#malerier"><img src="${esc(billede)}" alt="${esc(m.alt)}" width="520" style="width:100%;height:auto;display:block;border:10px solid #fffaf0;box-sizing:border-box"></a>
+<a href="${vaerk}"><img src="${esc(billede)}" alt="${esc(m.alt)}" width="520" style="width:100%;height:auto;display:block;border:10px solid #fffaf0;box-sizing:border-box"></a>
 <p style="font-size:18px;line-height:1.5;margin:20px 0">${esc(m.tek)}, ${m.b} × ${m.h} cm<br><strong style="font-size:24px">${pris}</strong></p>
-<a href="${side}/#malerier" style="display:inline-block;background:#1f3fbf;color:#ffffff;padding:14px 24px;border-radius:4px;text-decoration:none;font-weight:bold">Se maleriet</a>
-<p style="font-size:13px;line-height:1.5;margin:36px 0 0">Du får mailen, fordi du har bedt om nyt fra Galleri N. <a href="${ud}" style="color:#2a1526">Afmeld her</a>.</p></div></body></html>`,
-    text: `${m.t}\n${m.tek}, ${m.b} × ${m.h} cm\n${pris}\n\nSe maleriet: ${side}/#malerier\n\nAfmeld: ${ud}`,
+<a href="${vaerk}" style="display:inline-block;background:#352019;color:#fff9ef;padding:14px 24px;border-radius:4px;text-decoration:none;font-weight:bold">Se maleriet</a>
+<p style="font-size:13px;line-height:1.5;margin:36px 0 0">Du får mailen, fordi du har bedt om nyt fra Garage Galleriet. <a href="${ud}" style="color:#352019">Afmeld her</a>.</p></div></body></html>`,
+    text: `${m.t}\n${m.tek}, ${m.b} × ${m.h} cm\n${pris}\n\nSe maleriet: ${vaerk}\n\nAfmeld: ${ud}`,
     headers: { "List-Unsubscribe": `<${funktion}?afmeld=${afmeld}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   };
 }
