@@ -268,7 +268,7 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
     <div><h2>Om maleren</h2><p id="om"></p></div>
     <dl id="kontaktliste"></dl>
   </div></div>
-  <div class="gulv"><div class="in"><img class="n" src="img/garage-galleriet.svg" alt="Garage Galleriet" width="64" height="64"><a href="#malerier">Se alle malerier</a><a href="https://www.instagram.com/garage_galleriet/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg> Følg os på Instagram · @garage_galleriet</a></div></div>
+  <div class="gulv"><div class="in"><img class="n" src="img/garage-galleriet.svg" alt="Garage Galleriet" width="64" height="64"><a href="#malerier">Se alle malerier</a><button type="button" id="ejer-ind" data-konto hidden style="border:0;background:none;padding:8px 0;color:inherit;text-decoration:underline;text-underline-offset:3px">Log ind som ejer</button><a href="https://www.instagram.com/garage_galleriet/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg> Følg os på Instagram · @garage_galleriet</a></div></div>
 </footer>
 
 <style>
@@ -325,9 +325,9 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}legend{font-weight:600
   <h2 id="konto-t">Log ind</h2>
   <div role="status"><p id="konto-ok" hidden></p></div><div role="alert"><p id="konto-fejl" hidden></p></div>
   <form id="login">
-    <p>Skriv din mail, så sender vi en kode. Du skal ikke bruge en adgangskode.</p>
+    <p>Skriv din mail, så sender vi dig en mail, du kan logge ind med. Du skal ikke bruge en adgangskode.</p>
     <label class="f" for="login-mail">Mail<input type="email" id="login-mail" autocomplete="email" required></label>
-    <button class="b" type="submit">Send kode</button>
+    <button class="b" type="submit">Send mail</button>
   </form>
   <form id="kode" hidden>
     <p id="kode-t"></p>
@@ -364,8 +364,8 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:4px}legend{font-weight:600
 /* ---------- Ret her: butikkens oplysninger og malerier ---------- */
 const BUTIK={navn:'Garage Galleriet',mail:'',telefon:'',atelier:'',cvr:'',
   om:'Her kommer et par linjer om dig, der maler: hvad du maler, hvor du arbejder, og hvornår man kan komme forbi og se billederne.'};
-/* Kundelogin og nyhedsmails: udfyldes med projektets adresse og offentlige nøgle, når databasen er koblet på. */
-const SUPABASE={url:'',noegle:''};
+/* Databasens adresse og offentlige nøgle. kunder:true åbner login og nyhedsmails for alle; det kræver, at projektet kan sende mail fra eget domæne. */
+const SUPABASE={url:'https://rgccvbnyeaushrmfpyjb.supabase.co',noegle:'sb_publishable_CI1Nmq_Aw-05VK08S9GFJw_zx4MWGj-',kunder:false};
 const FRAGT=[[60,'Længste side op til 60 cm',95],[100,'Længste side op til 100 cm',245],[999,'Større billeder',495]];
 /* b og h er bredde og højde i cm. solgt:true viser billedet som solgt. */
 const EKSEMPLER=[
@@ -704,10 +704,10 @@ async function supabaseLager(){
   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'),s=createClient(SUPABASE.url,SUPABASE.noegle);
   const ok=async p=>{const {data,error}=await p;if(error)throw error;return data},spand=s.storage.from('malerier');let ny;
   const hentAlt=async()=>{const [m,i]=await Promise.all([ok(s.from('malerier').select('*').order('tid',{ascending:false})),ok(s.from('indstillinger').select('eksempler').maybeSingle())]);visEks=i?.eksempler!==false;ny(m.map(v=>({...v,url:spand.getPublicUrl(v.billede).data.publicUrl})))};
-  const l={kunder:true,ejer:false,mail:'',nyheder:false,
+  const l={kunder:SUPABASE.kunder,ejer:false,mail:'',nyheder:false,
     async hvem(){const {data:{session}}=await s.auth.getSession();l.mail=session?.user.email||'';l.ejer=l.mail?!!await ok(s.rpc('er_admin')):false;l.nyheder=l.mail?!!await ok(s.rpc('faar_nyheder')):false},
     async start(f){ny=f;await hentAlt()},
-    sendKode:mail=>ok(s.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true}})),
+    sendKode:mail=>ok(s.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true}})).catch(e=>{throw{vis:{email_address_not_authorized:'Den mailadresse kan ikke logge ind endnu.',over_email_send_rate_limit:'Der er sendt for mange mails. Vent en time, og prøv igen.'}[e.code],fejl:e}}),
     bekraeft:(mail,kode)=>ok(s.auth.verifyOtp({email:mail,token:kode,type:'email'})),
     logUd:()=>ok(s.auth.signOut()),saetNyheder:til=>ok(s.rpc('saet_nyheder',{til})),
     afmeld:kode=>ok(s.functions.invoke('nyhedsmail',{body:{afmeld:kode}})),
@@ -724,11 +724,11 @@ async function supabaseLager(){
 let retter=null,billede=null;
 function tegnKonto(){
   const l=lager,inde=!!l.mail||l.ejer;
-  $('aabn-konto').hidden=!l.kunder&&!l.ejer;$('aabn-konto').textContent=l.ejer?'Administration':inde?'Min konto':'Log ind';$('nyheder').hidden=!l.kunder||inde;$('gg-news-note').hidden=!!l.kunder;$('gg-news-button').hidden=!l.kunder;
+  $('aabn-konto').hidden=!l.kunder&&!l.ejer;$('aabn-konto').textContent=l.ejer?'Administration':inde?'Min konto':'Log ind';$('nyheder').hidden=!!l.kunder&&inde;$('ejer-ind').hidden=!l.sendKode||!!l.kunder||inde;$('gg-news-note').hidden=!!l.kunder;$('gg-news-button').hidden=!l.kunder;
   $('konto-t').textContent=l.ejer?'Administration':inde?'Min konto':'Log ind';
   $('login').hidden=inde;$('kode').hidden=true;$('inde').hidden=!l.mail;$('hvem').textContent=`Du er logget ind som ${l.mail}.`;$('nyheder-til').checked=!!l.nyheder;
   $('ejer').hidden=!l.ejer;$('m-send-l').hidden=!l.kunder||!!retter;$('eksempler').checked=visEks;
-  $('ejer-note').textContent=l.kunder?'':'Kun du kan se det her panel. Kundernes login og nyhedsmails bliver tændt, når siden ligger på sit eget domæne.';
+  $('ejer-note').textContent=l.kunder?'':'Kun du kan se det her panel. Kundernes login og nyhedsmails er ikke tændt endnu.';
   if(l.ejer)tegnEgne();
 }
 function tegnEgne(){
@@ -757,7 +757,7 @@ async function tagFil(f){
   catch(e){console.error(e);billede=null;visFil();besked('Billedet kunne ikke læses. Gem det som JPG eller PNG, og prøv igen.',true)}
 }
 $('aabn-konto').onclick=()=>{besked();$('konto').showModal()};
-$('login').onsubmit=e=>{e.preventDefault();const m=$('login-mail').value.trim();udfoer(e.submitter,async()=>{await lager.sendKode(m);$('login').hidden=true;$('kode').hidden=false;$('kode-t').textContent=`Vi har sendt en kode til ${m}.`;$('login-kode').focus()},'Koden kunne ikke sendes. Tjek mailadressen, og prøv igen om lidt.')};
+$('login').onsubmit=e=>{e.preventDefault();const m=$('login-mail').value.trim();udfoer(e.submitter,async()=>{await lager.sendKode(m);$('login').hidden=true;$('kode').hidden=false;$('kode-t').textContent=`Vi har sendt en mail til ${m}. Tryk på linket i den. Står der en kode, kan du skrive den her i stedet.`;$('login-kode').focus()},'Mailen kunne ikke sendes. Tjek mailadressen, og prøv igen om lidt.')};
 $('kode').onsubmit=e=>{e.preventDefault();udfoer(e.submitter,async()=>{await lager.bekraeft($('login-mail').value.trim(),$('login-kode').value.trim());await lager.hvem();$('login-kode').value='';tegnKonto();$('nyheder-til').focus()},'Koden passer ikke, eller den er udløbet. Få en ny kode, og prøv igen.')};
 $('ny-mail').onclick=()=>{besked();$('kode').hidden=true;$('login').hidden=false};
 $('log-ud').onclick=e=>udfoer(e.target,async()=>{await lager.logUd();await lager.hvem();tegnKonto()},'Du blev ikke logget ud. Prøv igen.');
@@ -767,7 +767,7 @@ $('fil').onchange=e=>tagFil(e.target.files[0]);
 for(const t of['dragover','dragleave','drop'])$('fil-felt').addEventListener(t,e=>{e.preventDefault();$('fil-felt').classList.toggle('over',t==='dragover');if(t==='drop')tagFil(e.dataTransfer.files[0])});
 $('m-f').onchange=()=>{if(!$('fil-vis').hidden)$('fil-vis').style.setProperty('--ri',`url(img/ramme-${$('m-f').value}.webp)`)};
 /* foreslå det andet mål ud fra billedets form */
-for(const [a,b,f] of[['m-b','m-h',(x,r)=>x/r],['m-h','m-b',(x,r)=>x*r]])$(a).onchange=()=>{const r=+$('fil-vis').dataset.a;if(r&&!$('fil-vis').hidden&&!$(b).value&&+$(a).value)$(b).value=Math.round(f(+$(a).value,r))};
+for(const [a,b,f] of[['m-b','m-h',(x,r)=>x/r],['m-h','m-b',(x,r)=>x*r]]){$(a).onclick=e=>e.target.select();$(a).onchange=()=>{const r=+$('fil-vis').dataset.a;if(r&&!$('fil-vis').hidden&&!$(b).value&&+$(a).value)$(b).value=Math.round(f(+$(a).value,r))}}
 $('m-fortryd').onclick=()=>{besked();nulstil()};
 $('maleri').onsubmit=e=>{e.preventDefault();const id=retter,v=i=>$(i).value.trim();udfoer($('m-gem'),async()=>{
   if(!id&&!billede)throw{vis:'Vælg et billede først.'};
@@ -786,10 +786,13 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
   document.querySelectorAll('main section:not(.hero),footer .bund').forEach(el=>observer.observe(el));
 }
 (async()=>{
+  const h=new URLSearchParams(location.hash.slice(1)),linkOk=h.has('access_token'),linkFejl=h.has('error');
   try{lager=SUPABASE.url?await supabaseLager():window.claude?.use?await claudeLager():null}catch(e){console.error(e)}
   if(!lager)return;tegnKonto();
+  if(linkOk&&lager.mail)$('konto').showModal();
+  if(linkFejl||linkOk&&!lager.mail){history.replaceState(null,'',location.pathname);$('konto').showModal();besked('Login-linket er brugt eller udløbet. Få en ny mail, og prøv igen.',true)}
   try{await lager.start(m=>{egne=m.map(rens);tegnAlt()})}catch(e){console.error(e)}
-  const k=lager.kunder&&new URLSearchParams(location.search).get('afmeld');
+  const k=lager.afmeld&&new URLSearchParams(location.search).get('afmeld');
   if(k){history.replaceState(null,'',location.pathname);$('konto').showModal();try{await lager.afmeld(k);besked('Du er afmeldt og får ikke flere mails om nye malerier.')}catch(e){console.error(e);besked('Afmeldingen lykkedes ikke. Log ind, og slå mails fra her.',true)}}
 })();
 }

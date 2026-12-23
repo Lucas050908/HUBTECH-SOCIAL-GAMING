@@ -1,11 +1,12 @@
 // Sender en mail om et nyt maleri til alle, der har sagt ja, og tager imod afmeldinger.
 // Udrulles uden JWT-krav (se config.toml), fordi afmelding skal virke uden login. Udsendelse kræver ejeren.
-// Hemmeligheder: RESEND_API_KEY, AFSENDER ("Garage Galleriet <nyt@ditdomæne.dk>"), SIDE ("https://ditdomæne.dk")
+// Hemmeligheder: RESEND_API_KEY, AFSENDER ("Garage Galleriet <nyt@ditdomæne.dk>") og, når siden får eget domæne, SIDE ("https://ditdomæne.dk")
 import { createClient } from "npm:@supabase/supabase-js@2.119.2";
 
 const env = (n: string) => Deno.env.get(n) ?? "";
+const SIDE = (env("SIDE") || "https://lucas050908.github.io/HUBTECH-SOCIAL-GAMING").replace(/\/$/, "");
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-const cors = () => ({ "Access-Control-Allow-Origin": (() => { try { return new URL(env("SIDE")).origin; } catch { return ""; } })(), "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST" });
+const cors = () => ({ "Access-Control-Allow-Origin": new URL(SIDE).origin, "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type", "Access-Control-Allow-Methods": "POST" });
 const svar = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status, headers: { ...cors(), "Content-Type": "application/json" } });
 const esc = (x: unknown) => String(x).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -52,14 +53,14 @@ export async function haandter(req: Request): Promise<Response> {
   // shortcut: databasen giver højst 1000 rækker pr. kald; hent i sider, når listen nærmer sig 1000
   const { data: til, error: e2 } = await db.rpc("modtagere");
   if (e2) { await fortryd(); return svar({ fejl: "Prøv igen" }, 500); }
-  const side = env("SIDE").replace(/\/$/, ""), funktion = `${env("SUPABASE_URL")}/functions/v1/nyhedsmail`;
+  const funktion = `${env("SUPABASE_URL")}/functions/v1/nyhedsmail`;
   const billede = db.storage.from("malerier").getPublicUrl(m.billede).data.publicUrl;
   for (let i = 0; i < til.length; i += 100) {
     const r = await fetch("https://api.resend.com/emails/batch", {
       method: "POST",
       // samme nøgle ved nyt forsøg, så de hold, der allerede er sendt, ikke får mailen igen
       headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json", "Idempotency-Key": `maleri-${m.id}-${i}` },
-      body: JSON.stringify(til.slice(i, i + 100).map((p: any) => ({ from: env("AFSENDER"), to: [p.mail], ...mail(m, billede, side, p.afmeld, funktion) }))),
+      body: JSON.stringify(til.slice(i, i + 100).map((p: any) => ({ from: env("AFSENDER"), to: [p.mail], ...mail(m, billede, SIDE, p.afmeld, funktion) }))),
     });
     if (!r.ok) { console.error("Resend", r.status, await r.text()); await fortryd(); return svar({ fejl: "Mailen kunne ikke sendes", sendt: i }, 502); }
   }

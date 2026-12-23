@@ -5,8 +5,9 @@ alter table public.ejere enable row level security;          -- ingen regler: in
 
 create function public.er_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
-  -- kun login med mailkode tæller, så en konto oprettet med adgangskode på ejerens mail ikke giver adgang
-  select coalesce((select auth.jwt()) -> 'amr' @> '[{"method":"otp"}]'::jsonb, false)
+  -- kun login via mailen (kode eller link) tæller, så en konto oprettet med adgangskode på ejerens mail ikke giver adgang
+  select exists (select 1 from jsonb_array_elements(coalesce((select auth.jwt()) -> 'amr', '[]'::jsonb)) a
+                 where a ->> 'method' in ('otp', 'magiclink'))
      and exists (select 1 from public.ejere e
                  join auth.users u on lower(u.email) = e.mail
                  where u.id = (select auth.uid()) and u.email_confirmed_at is not null)
